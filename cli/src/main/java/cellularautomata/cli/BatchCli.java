@@ -5,7 +5,9 @@ import cellularautomata.cli.collectors.EmoticonFramesCollector;
 import cellularautomata.cli.collectors.GeneticRulesCollector;
 import cellularautomata.cli.collectors.HistogramCollector;
 import cellularautomata.cli.collectors.ImageFramesCollector;
+import cellularautomata.cli.collectors.VolumeFramesCollector;
 import cellularautomata.core.ca2d.ICellularAutomata;
+import cellularautomata.core.ca3d.ICellularAutomata3D;
 import cellularautomata.core.ca2d.IStatsCollector;
 import evolutionaryAutomata.GeneticCellularAutomata;
 
@@ -42,7 +44,8 @@ public final class BatchCli {
             "cyclic",
             "brians-brain",
             "emoticon-hodge",
-            "genetic-ca"
+            "genetic-ca",
+            "life-3d"
     );
 
     private static final Set<String> KNOWN_COLLECTORS = Set.of(
@@ -53,6 +56,7 @@ public final class BatchCli {
 
     private static final int DEFAULT_SIZE = 200;
     private static final int DEFAULT_EMOTICON_SIZE = 30;
+    private static final int DEFAULT_LIFE3D_SIZE = 32;
     private static final int DEFAULT_STEPS = 100;
 
     private BatchCli() {
@@ -83,6 +87,10 @@ public final class BatchCli {
         if (options.help) {
             printUsage(out);
             return 0;
+        }
+
+        if (ExampleFactory.is3D(options.ca)) {
+            return run3D(options, out, err);
         }
 
         ICellularAutomata ca;
@@ -125,6 +133,37 @@ public final class BatchCli {
         }
     }
 
+    private static int run3D(Options options, PrintStream out, PrintStream err) {
+        if (!options.collect.isEmpty()) {
+            err.println("life-3d does not support --collect yet; use --frames");
+            return 2;
+        }
+        if (options.framesDir == null) {
+            err.println("life-3d requires --frames");
+            return 2;
+        }
+
+        ICellularAutomata3D ca;
+        try {
+            ca = ExampleFactory.create3D(options.ca, options.size);
+        } catch (IllegalArgumentException e) {
+            err.println(e.getMessage());
+            return 1;
+        }
+
+        try {
+            Path dir = Path.of(options.framesDir);
+            Files.createDirectories(dir);
+            List<IStatsCollector3D> collectors = List.of(
+                    new VolumeFramesCollector(dir, ExampleFactory.colorMap(options.ca)));
+            new BatchRunner3D().run(ca, options.steps, collectors);
+            return 0;
+        } catch (IOException e) {
+            err.println(e.getMessage());
+            return 1;
+        }
+    }
+
     static Options parse(String[] args) {
         Options options = new Options();
         for (int i = 0; i < args.length; i++) {
@@ -158,6 +197,9 @@ public final class BatchCli {
         options.ca = caId;
         if ("emoticon-hodge".equals(caId) && !options.sizeSet) {
             options.size = DEFAULT_EMOTICON_SIZE;
+        }
+        if ("life-3d".equals(caId) && !options.sizeSet) {
+            options.size = DEFAULT_LIFE3D_SIZE;
         }
 
         if (options.collect.isEmpty() && options.framesDir == null) {
@@ -254,11 +296,13 @@ public final class BatchCli {
         out.println("Usage: BatchCli --ca <id> [--size N] [--steps N] --collect <ids> [--out path] [--frames dir] [--histogram-file path]");
         out.println("  --ca                one of: " + String.join(", ", KNOWN_CA));
         out.println("  --size              grid size (default " + DEFAULT_SIZE
-                + "; emoticon-hodge default " + DEFAULT_EMOTICON_SIZE + ")");
+                + "; emoticon-hodge default " + DEFAULT_EMOTICON_SIZE
+                + "; life-3d default " + DEFAULT_LIFE3D_SIZE + ")");
         out.println("  --steps             steps to run (default " + DEFAULT_STEPS + ")");
         out.println("  --collect           comma list: " + String.join(", ", KNOWN_COLLECTORS));
         out.println("  --out               CSV path (stdout if omitted)");
-        out.println("  --frames <dir>      write GIF frames (emoji tiles for emoticon-hodge)");
+        out.println("  --frames <dir>      write GIF frames (emoji tiles for emoticon-hodge;"
+                + " slice + max-proj for life-3d)");
         out.println("  --histogram-file    genetic-rules finish histogram path");
         out.println("  -h, --help          show this help");
     }
