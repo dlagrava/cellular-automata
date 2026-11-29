@@ -1,4 +1,4 @@
-package cellularautomata.core;
+package cellularautomata.core.ca2d;
 
 /**
  * Class that assigns a particular setup to the cellular automata.

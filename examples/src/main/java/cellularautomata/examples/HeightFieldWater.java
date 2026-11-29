@@ -1,15 +1,15 @@
 package cellularautomata.examples;
 
-import cellularautomata.core.DoubleCellularAutomata2D;
-import cellularautomata.core.Setup;
-import cellularautomata.core.Tools;
+import cellularautomata.core.ca2d.DoubleCellularAutomata2D;
+import cellularautomata.core.ca2d.Setup;
+import cellularautomata.core.ca2d.Tools;
 
 /**
  * Toy height-field “water”: exported state is height {@code h}; a private
  * vertical-ish velocity field drives ripples. Not a real shallow-water solver.
  * <p>
  * Caller should pass a {@link Setup} with
- * {@link cellularautomata.core.NeighborhoodFactory.NeighborhoodType#VONNEUMANN}
+ * {@link cellularautomata.core.ca2d.NeighborhoodFactory.NeighborhoodType#VONNEUMANN}
  * and {@code PERIODIC} or {@code FIXED} boundaries.
  *
  * @author Daniel Lagrava

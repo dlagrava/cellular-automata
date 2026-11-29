@@ -1,4 +1,4 @@
-package cellularautomata.core;
+package cellularautomata.core.ca2d;
 
 /**
  * Hook for observing a cellular automata after each step (and optionally at finish).

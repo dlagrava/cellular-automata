@@ -1,8 +1,8 @@
 package cellularautomata.examples;
 
-import cellularautomata.core.IntegerCellularAutomata2D;
-import cellularautomata.core.Setup;
-import cellularautomata.core.Tools;
+import cellularautomata.core.ca2d.IntegerCellularAutomata2D;
+import cellularautomata.core.ca2d.Setup;
+import cellularautomata.core.ca2d.Tools;
 
 /**
  * Brian's Brain: off / on / dying. An off cell turns on when exactly two

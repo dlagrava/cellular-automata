@@ -1,7 +1,7 @@
 package cellularautomata.cli.collectors;
 
-import cellularautomata.core.ICellularAutomata;
-import cellularautomata.core.IntegerCellularAutomata2D;
+import cellularautomata.core.ca2d.ICellularAutomata;
+import cellularautomata.core.ca2d.IntegerCellularAutomata2D;
 
 /**
  * Shared cast helpers for collectors that need cell access.

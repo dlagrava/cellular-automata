@@ -1,6 +1,6 @@
 package cellularautomata.display;
 
-import cellularautomata.core.IExporter;
+import cellularautomata.core.ca2d.IExporter;
 
 import javax.imageio.ImageIO;
 import java.awt.Color;

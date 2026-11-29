@@ -1,5 +1,6 @@
-package cellularautomata.core;
+package cellularautomata.core.ca2d;
 
+import cellularautomata.core.LookupTableFactory;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;

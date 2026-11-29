@@ -1,4 +1,4 @@
-package cellularautomata.core;
+package cellularautomata.core.ca2d;
 
 /**
  * Factory that provides all the boundary conditions implemented in the

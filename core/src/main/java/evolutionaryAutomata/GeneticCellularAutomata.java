@@ -1,9 +1,9 @@
 package evolutionaryAutomata;
 
-import cellularautomata.core.IExporter;
-import cellularautomata.core.IntegerCellularAutomata2D;
+import cellularautomata.core.ca2d.IExporter;
+import cellularautomata.core.ca2d.IntegerCellularAutomata2D;
 import cellularautomata.core.LookupTable;
-import cellularautomata.core.Setup;
+import cellularautomata.core.ca2d.Setup;
 
 import java.util.Arrays;
 import java.util.Random;

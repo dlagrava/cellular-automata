@@ -1,15 +1,15 @@
 package cellularautomata.examples;
 
-import cellularautomata.core.DoubleCellularAutomata2D;
-import cellularautomata.core.Setup;
-import cellularautomata.core.Tools;
+import cellularautomata.core.ca2d.DoubleCellularAutomata2D;
+import cellularautomata.core.ca2d.Setup;
+import cellularautomata.core.ca2d.Tools;
 
 /**
  * Discrete heat diffusion: each cell becomes the mean of its Von Neumann
  * neighborhood (self + N/E/S/W).
  * <p>
  * Caller should pass a {@link Setup} with
- * {@link cellularautomata.core.NeighborhoodFactory.NeighborhoodType#VONNEUMANN}.
+ * {@link cellularautomata.core.ca2d.NeighborhoodFactory.NeighborhoodType#VONNEUMANN}.
  * Prefer {@code PERIODIC} or {@code FIXED} with value {@code 0.0} (cold wall /
  * heat sink).
  *
