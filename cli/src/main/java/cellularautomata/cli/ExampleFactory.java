@@ -1,11 +1,15 @@
 package cellularautomata.cli;
 
 import cellularautomata.core.ca2d.BoundaryFactory;
+import cellularautomata.core.ca3d.BoundaryFactory3D;
 import cellularautomata.core.ca2d.ICellularAutomata;
+import cellularautomata.core.ca3d.ICellularAutomata3D;
 import cellularautomata.core.LookupTable;
 import cellularautomata.core.LookupTableFactory;
 import cellularautomata.core.ca2d.NeighborhoodFactory;
+import cellularautomata.core.ca3d.NeighborhoodFactory3D;
 import cellularautomata.core.ca2d.Setup;
+import cellularautomata.core.ca3d.Setup3D;
 import cellularautomata.display.BlueColorMap;
 import cellularautomata.display.ColorMap;
 import cellularautomata.display.EmojiTileImageWriter;
@@ -23,6 +27,7 @@ import cellularautomata.examples.HPP;
 import cellularautomata.examples.HeightFieldWater;
 import cellularautomata.examples.HodgePodge;
 import cellularautomata.examples.LangtonsAnt;
+import cellularautomata.examples.Life3D;
 import cellularautomata.examples.Parity;
 import cellularautomata.examples.TimeTunnel;
 import cellularautomata.examples.West;
@@ -50,6 +55,27 @@ public final class ExampleFactory {
     };
 
     private ExampleFactory() {
+    }
+
+    /** True for CLI ids that use the 3D engine path. */
+    public static boolean is3D(String caId) {
+        return "life-3d".equals(caId);
+    }
+
+    /**
+     * Build a 3D CA for the given CLI id and cubic size.
+     */
+    public static ICellularAutomata3D create3D(String caId, int size) {
+        return switch (caId) {
+            case "life-3d" -> {
+                Setup3D setup = new Setup3D(
+                        BoundaryFactory3D.BoundaryType.PERIODIC,
+                        NeighborhoodFactory3D.NeighborhoodType.MOORE,
+                        size, size, size);
+                yield new Life3D(size, size, size, setup);
+            }
+            default -> throw new IllegalArgumentException("Unknown 3D CA id: " + caId);
+        };
     }
 
     /**
@@ -179,7 +205,7 @@ public final class ExampleFactory {
      */
     public static ColorMap colorMap(String caId) {
         return switch (caId) {
-            case "game-of-life", "west" -> new GrayLevelColorMap(0, 1);
+            case "game-of-life", "west", "life-3d" -> new GrayLevelColorMap(0, 1);
             case "falling-sand" -> new IndexedColorMap(0xF5F0E6, 0xC4A35A, 0x2E2E2E);
             case "forest-fire" -> new IndexedColorMap(0x2B2118, 0x2E7D32, 0xE65100);
             case "langtons-ant" -> new HotColorMap(0, LANGTON_ANTS);

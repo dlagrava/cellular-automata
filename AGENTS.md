@@ -6,7 +6,7 @@ Java 21 / Gradle multi-module cellular automata project. Prefer `README.md` for 
 
 | Module | Role | UI / JavaFX? |
 |--------|------|--------------|
-| `core` | Engine: `core.ca2d` package, shared LUTs, genetic CA | **No** — keep publishable / UI-free |
+| `core` | Engine: `core.ca2d` / `core.ca3d` packages, shared LUTs, genetic CA | **No** — keep publishable / UI-free |
 | `display` | `ColorMap`, `ImageWriter`, image helpers (depends on `core`) | No JavaFX |
 | `examples` | Concrete rules (`GameOfLife`, `HPP`, …) | No JavaFX |
 | `cli` | Headless batch (`BatchCli`, collectors) | **No** — no JavaFX |
