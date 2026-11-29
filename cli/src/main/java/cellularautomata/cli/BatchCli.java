@@ -5,8 +5,8 @@ import cellularautomata.cli.collectors.EmoticonFramesCollector;
 import cellularautomata.cli.collectors.GeneticRulesCollector;
 import cellularautomata.cli.collectors.HistogramCollector;
 import cellularautomata.cli.collectors.ImageFramesCollector;
-import cellularautomata.core.ICellularAutomata;
-import cellularautomata.core.IStatsCollector;
+import cellularautomata.core.ca2d.ICellularAutomata;
+import cellularautomata.core.ca2d.IStatsCollector;
 import evolutionaryAutomata.GeneticCellularAutomata;
 
 import java.io.IOException;

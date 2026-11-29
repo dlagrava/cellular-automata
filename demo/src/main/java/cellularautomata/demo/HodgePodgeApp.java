@@ -1,8 +1,8 @@
 package cellularautomata.demo;
 
-import cellularautomata.core.BoundaryFactory;
-import cellularautomata.core.NeighborhoodFactory;
-import cellularautomata.core.Setup;
+import cellularautomata.core.ca2d.BoundaryFactory;
+import cellularautomata.core.ca2d.NeighborhoodFactory;
+import cellularautomata.core.ca2d.Setup;
 import cellularautomata.display.HueColorMap;
 import cellularautomata.examples.HodgePodge;
 import javafx.application.Application;

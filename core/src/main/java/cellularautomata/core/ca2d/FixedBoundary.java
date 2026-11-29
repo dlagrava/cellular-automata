@@ -1,4 +1,4 @@
-package cellularautomata.core;
+package cellularautomata.core.ca2d;
 
 /**
  * A boundary containing a fixed value. The value can be modified by using the setValue()

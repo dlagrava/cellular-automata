@@ -1,4 +1,7 @@
-package cellularautomata.core;
+package cellularautomata.core.ca2d;
+
+import cellularautomata.core.LookupTable;
+import cellularautomata.core.LookupTableFactory;
 
 /**
  * @author Daniel Lagrava

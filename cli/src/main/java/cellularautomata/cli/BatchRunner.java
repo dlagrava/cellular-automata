@@ -1,7 +1,7 @@
 package cellularautomata.cli;
 
-import cellularautomata.core.ICellularAutomata;
-import cellularautomata.core.IStatsCollector;
+import cellularautomata.core.ca2d.ICellularAutomata;
+import cellularautomata.core.ca2d.IStatsCollector;
 
 import java.util.List;
 import java.util.Objects;

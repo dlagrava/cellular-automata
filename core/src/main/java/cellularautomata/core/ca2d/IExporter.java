@@ -1,4 +1,4 @@
-package cellularautomata.core;
+package cellularautomata.core.ca2d;
 
 /**
  * Interface for objects that export the information on a cellular automata state.

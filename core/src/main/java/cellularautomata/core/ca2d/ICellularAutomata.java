@@ -2,7 +2,7 @@
  *
  */
 
-package cellularautomata.core;
+package cellularautomata.core.ca2d;
 
 
 /**

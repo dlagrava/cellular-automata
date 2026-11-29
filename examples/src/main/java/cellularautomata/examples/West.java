@@ -1,11 +1,11 @@
 package cellularautomata.examples;
 
-import cellularautomata.core.BoundaryFactory;
-import cellularautomata.core.ICellularAutomata;
-import cellularautomata.core.IntegerCellularAutomata2D;
-import cellularautomata.core.NeighborhoodFactory;
-import cellularautomata.core.Setup;
-import cellularautomata.core.Tools;
+import cellularautomata.core.ca2d.BoundaryFactory;
+import cellularautomata.core.ca2d.ICellularAutomata;
+import cellularautomata.core.ca2d.IntegerCellularAutomata2D;
+import cellularautomata.core.ca2d.NeighborhoodFactory;
+import cellularautomata.core.ca2d.Setup;
+import cellularautomata.core.ca2d.Tools;
 import cellularautomata.display.ColorMap;
 import cellularautomata.display.GrayLevelColorMap;
 import cellularautomata.display.ImageWriter;

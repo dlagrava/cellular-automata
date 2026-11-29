@@ -2,7 +2,7 @@
  * No licence
  */
 
-package cellularautomata.core;
+package cellularautomata.core.ca2d;
 
 /**
  * @author Daniel Lagrava

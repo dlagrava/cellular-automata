@@ -1,8 +1,8 @@
 package cellularautomata.examples;
 
-import cellularautomata.core.IntegerCellularAutomata2D;
-import cellularautomata.core.Setup;
-import cellularautomata.core.Tools;
+import cellularautomata.core.ca2d.IntegerCellularAutomata2D;
+import cellularautomata.core.ca2d.Setup;
+import cellularautomata.core.ca2d.Tools;
 
 import java.util.Random;
 

@@ -1,11 +1,11 @@
 package cellularautomata.cli;
 
-import cellularautomata.core.BoundaryFactory;
-import cellularautomata.core.ICellularAutomata;
+import cellularautomata.core.ca2d.BoundaryFactory;
+import cellularautomata.core.ca2d.ICellularAutomata;
 import cellularautomata.core.LookupTable;
 import cellularautomata.core.LookupTableFactory;
-import cellularautomata.core.NeighborhoodFactory;
-import cellularautomata.core.Setup;
+import cellularautomata.core.ca2d.NeighborhoodFactory;
+import cellularautomata.core.ca2d.Setup;
 import cellularautomata.display.BlueColorMap;
 import cellularautomata.display.ColorMap;
 import cellularautomata.display.EmojiTileImageWriter;

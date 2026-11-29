@@ -1,8 +1,8 @@
 package cellularautomata.examples;
 
-import cellularautomata.core.BoundaryFactory;
-import cellularautomata.core.NeighborhoodFactory;
-import cellularautomata.core.Setup;
+import cellularautomata.core.ca2d.BoundaryFactory;
+import cellularautomata.core.ca2d.NeighborhoodFactory;
+import cellularautomata.core.ca2d.Setup;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;

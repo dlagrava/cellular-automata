@@ -1,7 +1,7 @@
 package cellularautomata.display;
 
-import cellularautomata.core.IExporter;
-import cellularautomata.core.Tools;
+import cellularautomata.core.ca2d.IExporter;
+import cellularautomata.core.ca2d.Tools;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;

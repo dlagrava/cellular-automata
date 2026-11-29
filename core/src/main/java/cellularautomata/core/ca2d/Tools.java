@@ -1,4 +1,4 @@
-package cellularautomata.core;
+package cellularautomata.core.ca2d;
 
 import java.util.Arrays;
 import java.util.Random;

@@ -1,5 +1,9 @@
 package cellularautomata.core;
 
+import cellularautomata.core.ca2d.BoundaryFactory;
+import cellularautomata.core.ca2d.LookupTableCellularAutomata;
+import cellularautomata.core.ca2d.NeighborhoodFactory;
+import cellularautomata.core.ca2d.Setup;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;

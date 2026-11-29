@@ -1,7 +1,7 @@
 package cellularautomata.cli.collectors;
 
-import cellularautomata.core.ICellularAutomata;
-import cellularautomata.core.IStatsCollector;
+import cellularautomata.core.ca2d.ICellularAutomata;
+import cellularautomata.core.ca2d.IStatsCollector;
 import cellularautomata.display.EmojiTileImageWriter;
 import cellularautomata.display.ImageWriter;
 

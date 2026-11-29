@@ -6,7 +6,7 @@ Java 21 / Gradle multi-module cellular automata project. Prefer `README.md` for 
 
 | Module | Role | UI / JavaFX? |
 |--------|------|--------------|
-| `core` | Engine: grids, neighborhoods, boundaries, LUTs, genetic CA, `IExporter`, `IStatsCollector` | **No** — keep publishable / UI-free |
+| `core` | Engine: `core.ca2d` package, shared LUTs, genetic CA | **No** — keep publishable / UI-free |
 | `display` | `ColorMap`, `ImageWriter`, image helpers (depends on `core`) | No JavaFX |
 | `examples` | Concrete rules (`GameOfLife`, `HPP`, …) | No JavaFX |
 | `cli` | Headless batch (`BatchCli`, collectors) | **No** — no JavaFX |
@@ -30,7 +30,7 @@ JDK 21 required.
 
 ## Add a rule
 
-1. Subclass `IntegerCellularAutomata2D` in `examples` (`cellularautomata.examples`).
+1. Subclass `IntegerCellularAutomata2D` (`cellularautomata.core.ca2d`) in `examples`.
 2. Build a `Setup` (boundary + neighborhood); implement `applyRule(x, y, values)` — `values[0]` is the cell.
 3. Wire into `demo` via `DemoApp` picker + factory + a `ColorMap` from `display`.
 

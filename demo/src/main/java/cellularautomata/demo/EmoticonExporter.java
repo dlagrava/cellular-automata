@@ -1,6 +1,6 @@
 package cellularautomata.demo;
 
-import cellularautomata.core.IExporter;
+import cellularautomata.core.ca2d.IExporter;
 import javafx.scene.paint.Color;
 import javafx.scene.web.WebView;
 

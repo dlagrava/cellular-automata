@@ -1,4 +1,4 @@
-package cellularautomata.core;
+package cellularautomata.core.ca2d;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
