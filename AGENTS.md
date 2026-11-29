@@ -11,8 +11,9 @@ Java 21 / Gradle multi-module cellular automata project. Prefer `README.md` for 
 | `examples` | Concrete rules (`GameOfLife`, `HPP`, …) | No JavaFX |
 | `cli` | Headless batch (`BatchCli`, collectors) | **No** — no JavaFX |
 | `demo` | JavaFX app (`DemoApp`, `CanvasExporter`) | **Yes** — only place for JavaFX |
+| `demo3d` | LWJGL sparse volume view (`Demo3DApp`) | **No JavaFX** — OpenGL via LWJGL |
 
-Do not add JavaFX (or demo-only types) to `core`, `display`, `examples`, or `cli`.
+Do not add JavaFX (or demo-only types) to `core`, `display`, `examples`, or `cli`. Keep JavaFX in `demo` only; 3D interactive view lives in `demo3d`.
 
 ## Commands
 
@@ -20,6 +21,7 @@ Do not add JavaFX (or demo-only types) to `core`, `display`, `examples`, or `cli
 ./gradlew :demo:run          # JavaFX demo
 ./gradlew :demo:runHodgePodge # HodgePodge standalone JavaFX app
 ./gradlew :demo:runEmoticonHodge # Emoticon HodgePodge showpiece
+./gradlew :demo3d:run        # LWJGL Life-3D volume viewer
 ./gradlew :cli:run --args='--ca game-of-life --steps 500 --collect density'  # headless batch
 ./gradlew :core:jar          # library jar
 ./gradlew :core:test         # core unit tests
