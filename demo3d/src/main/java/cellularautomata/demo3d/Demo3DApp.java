@@ -21,7 +21,7 @@ import static org.lwjgl.opengl.GL33C.*;
 import static org.lwjgl.system.MemoryUtil.NULL;
 
 /**
- * LWJGL sparse point-cloud view of Life-3D.
+ * LWJGL sparse voxel view of Life-3D.
  * Drag orbit, scroll zoom, Space pause, G toggle face grid, Esc quit.
  */
 public final class Demo3DApp {
@@ -31,26 +31,40 @@ public final class Demo3DApp {
     private static final int WIDTH = 960;
     private static final int HEIGHT = 720;
     private static final double STEP_INTERVAL_SEC = 0.08;
+    private static final int CUBE_VERTICES = 36;
 
     private static final String VERT = """
             #version 330 core
             layout(location = 0) in vec3 aPos;
+            layout(location = 1) in vec3 aNormal;
+            layout(location = 2) in vec3 aInstancePos;
             uniform mat4 uMvp;
-            uniform float uPointSize;
+            out vec3 vNormal;
             void main() {
-                gl_Position = uMvp * vec4(aPos, 1.0);
-                gl_PointSize = uPointSize;
+                gl_Position = uMvp * vec4(aPos + aInstancePos, 1.0);
+                vNormal = aNormal;
             }
             """;
 
-    private static final String POINT_FRAG = """
+    private static final String VOXEL_FRAG = """
             #version 330 core
+            in vec3 vNormal;
             out vec4 fragColor;
             uniform vec3 uColor;
+            uniform vec3 uLightDir;
             void main() {
-                vec2 c = gl_PointCoord - vec2(0.5);
-                if (dot(c, c) > 0.25) discard;
-                fragColor = vec4(uColor, 1.0);
+                float ndl = max(dot(normalize(vNormal), normalize(uLightDir)), 0.0);
+                float light = 0.35 + 0.65 * ndl;
+                fragColor = vec4(uColor * light, 1.0);
+            }
+            """;
+
+    private static final String LINE_VERT = """
+            #version 330 core
+            layout(location = 0) in vec3 aPos;
+            uniform mat4 uMvp;
+            void main() {
+                gl_Position = uMvp * vec4(aPos, 1.0);
             }
             """;
 
@@ -65,22 +79,23 @@ public final class Demo3DApp {
 
     private long window;
     private Life3D ca;
-    private int pointProgram;
+    private int voxelProgram;
     private int lineProgram;
-    private int pointVao;
-    private int pointVbo;
+    private int voxelVao;
+    private int cubeVbo;
+    private int instanceVbo;
     private int boxVao;
     private int boxVbo;
     private int gridVao;
     private int gridVbo;
     private int gridVertexCount;
-    private int uPointMvp;
-    private int uPointSize;
-    private int uPointColor;
+    private int uVoxelMvp;
+    private int uVoxelColor;
+    private int uVoxelLightDir;
     private int uLineMvp;
     private int uLineColor;
     private int liveCount;
-    private FloatBuffer pointBuffer;
+    private FloatBuffer instanceBuffer;
 
     private float yaw = 0.6f;
     private float pitch = 0.45f;
@@ -101,7 +116,7 @@ public final class Demo3DApp {
         initWindow();
         initGl();
         initCa();
-        uploadPoints();
+        uploadVoxels();
 
         double lastStep = glfwGetTime();
         while (!glfwWindowShouldClose(window)) {
@@ -110,7 +125,7 @@ public final class Demo3DApp {
             double now = glfwGetTime();
             if (!paused && now - lastStep >= STEP_INTERVAL_SEC) {
                 ca.collisionAndPropagation();
-                uploadPoints();
+                uploadVoxels();
                 lastStep = now;
             }
 
@@ -199,33 +214,72 @@ public final class Demo3DApp {
 
     private void initGl() {
         int vert = compile(GL_VERTEX_SHADER, VERT);
-        pointProgram = linkProgram(vert, compile(GL_FRAGMENT_SHADER, POINT_FRAG));
-        // Vert deleted by first link; compile again for the line program.
-        vert = compile(GL_VERTEX_SHADER, VERT);
+        voxelProgram = linkProgram(vert, compile(GL_FRAGMENT_SHADER, VOXEL_FRAG));
+        vert = compile(GL_VERTEX_SHADER, LINE_VERT);
         lineProgram = linkProgram(vert, compile(GL_FRAGMENT_SHADER, LINE_FRAG));
 
-        uPointMvp = glGetUniformLocation(pointProgram, "uMvp");
-        uPointSize = glGetUniformLocation(pointProgram, "uPointSize");
-        uPointColor = glGetUniformLocation(pointProgram, "uColor");
+        uVoxelMvp = glGetUniformLocation(voxelProgram, "uMvp");
+        uVoxelColor = glGetUniformLocation(voxelProgram, "uColor");
+        uVoxelLightDir = glGetUniformLocation(voxelProgram, "uLightDir");
         uLineMvp = glGetUniformLocation(lineProgram, "uMvp");
         uLineColor = glGetUniformLocation(lineProgram, "uColor");
 
-        pointVao = glGenVertexArrays();
-        pointVbo = glGenBuffers();
-        glBindVertexArray(pointVao);
-        glBindBuffer(GL_ARRAY_BUFFER, pointVbo);
-        glBufferData(GL_ARRAY_BUFFER, (long) SIZE * SIZE * SIZE * 3 * Float.BYTES, GL_DYNAMIC_DRAW);
+        float[] cube = unitCube();
+        cubeVbo = glGenBuffers();
+        instanceVbo = glGenBuffers();
+        voxelVao = glGenVertexArrays();
+        glBindVertexArray(voxelVao);
+
+        glBindBuffer(GL_ARRAY_BUFFER, cubeVbo);
+        try (MemoryStack stack = MemoryStack.stackPush()) {
+            FloatBuffer buf = stack.floats(cube);
+            glBufferData(GL_ARRAY_BUFFER, buf, GL_STATIC_DRAW);
+        }
+        int stride = 6 * Float.BYTES;
         glEnableVertexAttribArray(0);
-        glVertexAttribPointer(0, 3, GL_FLOAT, false, 3 * Float.BYTES, 0);
+        glVertexAttribPointer(0, 3, GL_FLOAT, false, stride, 0);
+        glEnableVertexAttribArray(1);
+        glVertexAttribPointer(1, 3, GL_FLOAT, false, stride, 3 * Float.BYTES);
+
+        glBindBuffer(GL_ARRAY_BUFFER, instanceVbo);
+        glBufferData(GL_ARRAY_BUFFER, (long) SIZE * SIZE * SIZE * 3 * Float.BYTES, GL_DYNAMIC_DRAW);
+        glEnableVertexAttribArray(2);
+        glVertexAttribPointer(2, 3, GL_FLOAT, false, 3 * Float.BYTES, 0);
+        glVertexAttribDivisor(2, 1);
         glBindVertexArray(0);
 
-        pointBuffer = BufferUtils.createFloatBuffer(SIZE * SIZE * SIZE * 3);
+        instanceBuffer = BufferUtils.createFloatBuffer(SIZE * SIZE * SIZE * 3);
         initBoundingBox();
         initFaceGrid();
 
         glEnable(GL_DEPTH_TEST);
-        glEnable(GL_PROGRAM_POINT_SIZE);
+        glEnable(GL_CULL_FACE);
         glClearColor(0.06f, 0.07f, 0.10f, 1f);
+    }
+
+    /** Unit cube centered at origin (side 1), interleaved pos+normal, CCW outward. */
+    private static float[] unitCube() {
+        float s = 0.5f;
+        return new float[] {
+                // +Z
+                -s, -s,  s,  0, 0, 1,   s, -s,  s,  0, 0, 1,   s,  s,  s,  0, 0, 1,
+                -s, -s,  s,  0, 0, 1,   s,  s,  s,  0, 0, 1,  -s,  s,  s,  0, 0, 1,
+                // -Z
+                 s, -s, -s,  0, 0, -1, -s, -s, -s,  0, 0, -1, -s,  s, -s,  0, 0, -1,
+                 s, -s, -s,  0, 0, -1, -s,  s, -s,  0, 0, -1,  s,  s, -s,  0, 0, -1,
+                // +Y
+                -s,  s, -s,  0, 1, 0,  -s,  s,  s,  0, 1, 0,   s,  s,  s,  0, 1, 0,
+                -s,  s, -s,  0, 1, 0,   s,  s,  s,  0, 1, 0,   s,  s, -s,  0, 1, 0,
+                // -Y
+                -s, -s,  s,  0, -1, 0, -s, -s, -s,  0, -1, 0,  s, -s, -s,  0, -1, 0,
+                -s, -s,  s,  0, -1, 0,  s, -s, -s,  0, -1, 0,  s, -s,  s,  0, -1, 0,
+                // +X
+                 s, -s,  s,  1, 0, 0,   s, -s, -s,  1, 0, 0,   s,  s, -s,  1, 0, 0,
+                 s, -s,  s,  1, 0, 0,   s,  s, -s,  1, 0, 0,   s,  s,  s,  1, 0, 0,
+                // -X
+                -s, -s, -s, -1, 0, 0,  -s, -s,  s, -1, 0, 0,  -s,  s,  s, -1, 0, 0,
+                -s, -s, -s, -1, 0, 0,  -s,  s,  s, -1, 0, 0,  -s,  s, -s, -1, 0, 0,
+        };
     }
 
     /** Wireframe cube around the logical grid (cell centers ± 0.5). */
@@ -304,24 +358,24 @@ public final class Demo3DApp {
         ca = new Life3D(SIZE, SIZE, SIZE, setup);
     }
 
-    private void uploadPoints() {
-        pointBuffer.clear();
+    private void uploadVoxels() {
+        instanceBuffer.clear();
         float half = (SIZE - 1) * 0.5f;
         for (int x = 0; x < SIZE; x++) {
             for (int y = 0; y < SIZE; y++) {
                 for (int z = 0; z < SIZE; z++) {
                     if (ca.getValue(x, y, z) != 0) {
-                        pointBuffer.put(x - half);
-                        pointBuffer.put(y - half);
-                        pointBuffer.put(z - half);
+                        instanceBuffer.put(x - half);
+                        instanceBuffer.put(y - half);
+                        instanceBuffer.put(z - half);
                     }
                 }
             }
         }
-        pointBuffer.flip();
-        liveCount = pointBuffer.remaining() / 3;
-        glBindBuffer(GL_ARRAY_BUFFER, pointVbo);
-        glBufferSubData(GL_ARRAY_BUFFER, 0, pointBuffer);
+        instanceBuffer.flip();
+        liveCount = instanceBuffer.remaining() / 3;
+        glBindBuffer(GL_ARRAY_BUFFER, instanceVbo);
+        glBufferSubData(GL_ARRAY_BUFFER, 0, instanceBuffer);
 
         int total = SIZE * SIZE * SIZE;
         int pct = total == 0 ? 0 : (int) Math.round(100.0 * liveCount / total);
@@ -364,24 +418,25 @@ public final class Demo3DApp {
             glDrawArrays(GL_LINES, 0, 24);
             glBindVertexArray(0);
 
-            glUseProgram(pointProgram);
-            glUniformMatrix4fv(uPointMvp, false, mat);
-            glUniform1f(uPointSize, Math.max(2f, 14f * (40f / distance)));
-            glUniform3f(uPointColor, 0.35f, 0.85f, 1.0f);
-            glBindVertexArray(pointVao);
-            glDrawArrays(GL_POINTS, 0, liveCount);
+            glUseProgram(voxelProgram);
+            glUniformMatrix4fv(uVoxelMvp, false, mat);
+            glUniform3f(uVoxelColor, 0.35f, 0.85f, 1.0f);
+            glUniform3f(uVoxelLightDir, 0.4f, 0.85f, 0.35f);
+            glBindVertexArray(voxelVao);
+            glDrawArraysInstanced(GL_TRIANGLES, 0, CUBE_VERTICES, liveCount);
             glBindVertexArray(0);
         }
     }
 
     private void cleanup() {
-        glDeleteBuffers(pointVbo);
-        glDeleteVertexArrays(pointVao);
+        glDeleteBuffers(cubeVbo);
+        glDeleteBuffers(instanceVbo);
+        glDeleteVertexArrays(voxelVao);
         glDeleteBuffers(boxVbo);
         glDeleteVertexArrays(boxVao);
         glDeleteBuffers(gridVbo);
         glDeleteVertexArrays(gridVao);
-        glDeleteProgram(pointProgram);
+        glDeleteProgram(voxelProgram);
         glDeleteProgram(lineProgram);
         glfwFreeCallbacks(window);
         glfwDestroyWindow(window);
