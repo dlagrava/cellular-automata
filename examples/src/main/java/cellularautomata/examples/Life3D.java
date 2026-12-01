@@ -30,7 +30,7 @@ public class Life3D extends IntegerCellularAutomata3D {
             sum += values[i];
         }
         if (values[0] == 1) {
-            return (sum >= 4 && sum <= 5) ? 1 : 0;
+            return (sum == 4 || sum == 5) ? 1 : 0;
         }
         return sum == 5 ? 1 : 0;
     }
