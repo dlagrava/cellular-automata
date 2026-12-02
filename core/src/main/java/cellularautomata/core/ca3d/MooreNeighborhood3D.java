@@ -1,5 +1,7 @@
 package cellularautomata.core.ca3d;
 
+import cellularautomata.core.OffsetNeighborhoods;
+
 /**
  * Moore neighborhood in 3D: self + 26 surrounding cells (Chebyshev radius 1).
  *
@@ -34,12 +36,7 @@ public class MooreNeighborhood3D implements INeighborhood3D {
 
     @Override
     public int[][] getNeighborIndices(int x, int y, int z) {
-        for (int i = 0; i < OFFSETS.length; i++) {
-            neighbors[i][0] = x + OFFSETS[i][0];
-            neighbors[i][1] = y + OFFSETS[i][1];
-            neighbors[i][2] = z + OFFSETS[i][2];
-        }
-        return neighbors;
+        return OffsetNeighborhoods.apply3D(x, y, z, OFFSETS, neighbors);
     }
 
     @Override
