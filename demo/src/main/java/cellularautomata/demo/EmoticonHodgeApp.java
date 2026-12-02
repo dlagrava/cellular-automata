@@ -1,7 +1,7 @@
 package cellularautomata.demo;
 
-import cellularautomata.core.ca2d.BoundaryFactory;
 import cellularautomata.core.ca2d.NeighborhoodFactory;
+import cellularautomata.core.BoundaryType;
 import cellularautomata.core.ca2d.Setup;
 import cellularautomata.examples.HodgePodge;
 import javafx.application.Application;
@@ -186,7 +186,7 @@ public class EmoticonHodgeApp extends Application {
         int g = gSpinner.getValue();
         synchronized (caLock) {
             Setup setup = new Setup(
-                    BoundaryFactory.BoundaryType.PERIODIC,
+                    BoundaryType.PERIODIC,
                     NeighborhoodFactory.NeighborhoodType.MOORE,
                     size, size);
             ca = new HodgePodge(size, size, setup, N, k1, k2, g);

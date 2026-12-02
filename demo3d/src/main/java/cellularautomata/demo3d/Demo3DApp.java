@@ -1,7 +1,7 @@
 package cellularautomata.demo3d;
 
-import cellularautomata.core.ca3d.BoundaryFactory3D;
 import cellularautomata.core.ca3d.NeighborhoodFactory3D;
+import cellularautomata.core.BoundaryType;
 import cellularautomata.core.ca3d.Setup3D;
 import cellularautomata.examples.Life3D;
 import org.joml.Matrix4f;
@@ -352,7 +352,7 @@ public final class Demo3DApp {
 
     private void initCa() {
         Setup3D setup = new Setup3D(
-                BoundaryFactory3D.BoundaryType.PERIODIC,
+                BoundaryType.PERIODIC,
                 NeighborhoodFactory3D.NeighborhoodType.MOORE,
                 SIZE, SIZE, SIZE);
         ca = new Life3D(SIZE, SIZE, SIZE, setup);

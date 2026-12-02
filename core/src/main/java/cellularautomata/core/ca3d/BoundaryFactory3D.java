@@ -5,8 +5,6 @@ package cellularautomata.core.ca3d;
  */
 public class BoundaryFactory3D {
 
-    public enum BoundaryType {PERIODIC, FIXED, REFLEXIVE}
-
     public static IBoundary3D generateReflexiveBoundary(INeighborhood3D neighborhood) {
         return new ReflexiveBoundary3D(neighborhood);
     }

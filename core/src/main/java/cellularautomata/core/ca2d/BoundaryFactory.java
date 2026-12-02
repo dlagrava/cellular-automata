@@ -7,10 +7,6 @@ package cellularautomata.core.ca2d;
  * @author Daniel Lagrava
  */
 public class BoundaryFactory {
-    // types of boundary condition
-    public enum BoundaryType {PERIODIC, FIXED, REFLEXIVE}
-
-    ;
 
     /**
      * Create a reflexive boundary condition for a given neighborhood

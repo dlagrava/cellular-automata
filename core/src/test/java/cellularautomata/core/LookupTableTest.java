@@ -1,6 +1,5 @@
 package cellularautomata.core;
 
-import cellularautomata.core.ca2d.BoundaryFactory;
 import cellularautomata.core.ca2d.LookupTableCellularAutomata;
 import cellularautomata.core.ca2d.NeighborhoodFactory;
 import cellularautomata.core.ca2d.Setup;
@@ -32,7 +31,7 @@ class LookupTableTest {
     @Test
     void lookupTableCellularAutomataUsesParityIndex() {
         Setup setup = new Setup(
-                BoundaryFactory.BoundaryType.PERIODIC,
+                BoundaryType.PERIODIC,
                 NeighborhoodFactory.NeighborhoodType.VONNEUMANN,
                 3,
                 3);

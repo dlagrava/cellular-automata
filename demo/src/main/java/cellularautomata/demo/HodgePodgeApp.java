@@ -1,7 +1,7 @@
 package cellularautomata.demo;
 
-import cellularautomata.core.ca2d.BoundaryFactory;
 import cellularautomata.core.ca2d.NeighborhoodFactory;
+import cellularautomata.core.BoundaryType;
 import cellularautomata.core.ca2d.Setup;
 import cellularautomata.display.HueColorMap;
 import cellularautomata.examples.HodgePodge;
@@ -196,7 +196,7 @@ public class HodgePodgeApp extends Application {
         int g = gSpinner.getValue();
         synchronized (caLock) {
             Setup setup = new Setup(
-                    BoundaryFactory.BoundaryType.PERIODIC,
+                    BoundaryType.PERIODIC,
                     NeighborhoodFactory.NeighborhoodType.MOORE,
                     size, size);
             ca = new HodgePodge(size, size, setup, n, k1, k2, g);

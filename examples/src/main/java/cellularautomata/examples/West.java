@@ -1,7 +1,7 @@
 package cellularautomata.examples;
 
-import cellularautomata.core.ca2d.BoundaryFactory;
 import cellularautomata.core.ca2d.ICellularAutomata;
+import cellularautomata.core.BoundaryType;
 import cellularautomata.core.ca2d.IntegerCellularAutomata2D;
 import cellularautomata.core.ca2d.NeighborhoodFactory;
 import cellularautomata.core.ca2d.Setup;
@@ -47,7 +47,7 @@ public class West extends IntegerCellularAutomata2D {
         int iterations = 400;
 
 
-        Setup setup = new Setup(BoundaryFactory.BoundaryType.PERIODIC, NeighborhoodFactory.NeighborhoodType.VONNEUMANN, sizeX, sizeY);
+        Setup setup = new Setup(BoundaryType.PERIODIC, NeighborhoodFactory.NeighborhoodType.VONNEUMANN, sizeX, sizeY);
         ICellularAutomata ca = new West(sizeX, sizeY, setup);
 
         ColorMap colorMap = new GrayLevelColorMap(0, 1);
