@@ -1,5 +1,8 @@
 package cellularautomata.core.ca2d;
 
+import cellularautomata.core.BoundaryType;
+import cellularautomata.core.BoundaryWiring;
+
 /**
  * Class that assigns a particular setup to the cellular automata.
  *
@@ -25,7 +28,7 @@ public class Setup {
      * @param sizeY        desired size of the automata in y
      * @param parameters   if there is need for additional information only (example: FixedBoundary needs a value to get fixed to).
      */
-    public Setup(BoundaryFactory.BoundaryType boundaryType, NeighborhoodFactory.NeighborhoodType n, int sizeX, int sizeY, double... parameters) {
+    public Setup(BoundaryType boundaryType, NeighborhoodFactory.NeighborhoodType n, int sizeX, int sizeY, double... parameters) {
         INeighborhood prototype;
         if (n == NeighborhoodFactory.NeighborhoodType.MARGOLUS) {
             prototype = NeighborhoodFactory.generate(n, 0, 0);
@@ -35,19 +38,12 @@ public class Setup {
             neighborhood = prototype;
         }
 
-        switch (boundaryType) {
-            case PERIODIC:
-                boundary = BoundaryFactory.generatePeriodicBoundary(prototype);
-                break;
-            case FIXED:
-                boundary = BoundaryFactory.generateFixedBoundary(prototype, parameters[0]);
-                break;
-            case REFLEXIVE:
-                boundary = BoundaryFactory.generateReflexiveBoundary(prototype);
-                break;
-            default:
-                throw new IllegalArgumentException("Unknown Boundary Type: " + boundaryType);
-        }
+        boundary = BoundaryWiring.create(
+                boundaryType,
+                () -> BoundaryFactory.generatePeriodicBoundary(prototype),
+                value -> BoundaryFactory.generateFixedBoundary(prototype, value),
+                () -> BoundaryFactory.generateReflexiveBoundary(prototype),
+                parameters);
 
         realSizeX = sizeX + 2 * boundary.getWidth();
         realSizeY = sizeY + 2 * boundary.getWidth();

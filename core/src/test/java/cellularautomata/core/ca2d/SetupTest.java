@@ -1,5 +1,6 @@
 package cellularautomata.core.ca2d;
 
+import cellularautomata.core.BoundaryType;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
@@ -13,8 +14,8 @@ class SetupTest {
     private static final int SIZE_Y = 8;
 
     @ParameterizedTest
-    @EnumSource(BoundaryFactory.BoundaryType.class)
-    void realSizesAndNeighborCount_vonNeumann(BoundaryFactory.BoundaryType boundary) {
+    @EnumSource(BoundaryType.class)
+    void realSizesAndNeighborCount_vonNeumann(BoundaryType boundary) {
         Setup setup = create(boundary, NeighborhoodFactory.NeighborhoodType.VONNEUMANN);
         assertEquals(1, setup.getBoundaryWidth());
         assertEquals(SIZE_X + 2, setup.getX());
@@ -23,8 +24,8 @@ class SetupTest {
     }
 
     @ParameterizedTest
-    @EnumSource(BoundaryFactory.BoundaryType.class)
-    void realSizesAndNeighborCount_moore(BoundaryFactory.BoundaryType boundary) {
+    @EnumSource(BoundaryType.class)
+    void realSizesAndNeighborCount_moore(BoundaryType boundary) {
         Setup setup = create(boundary, NeighborhoodFactory.NeighborhoodType.MOORE);
         assertEquals(1, setup.getBoundaryWidth());
         assertEquals(SIZE_X + 2, setup.getX());
@@ -36,7 +37,7 @@ class SetupTest {
     void fixedBoundaryRequiresValueParameter() {
         assertThrows(ArrayIndexOutOfBoundsException.class, () ->
                 new Setup(
-                        BoundaryFactory.BoundaryType.FIXED,
+                        BoundaryType.FIXED,
                         NeighborhoodFactory.NeighborhoodType.VONNEUMANN,
                         SIZE_X,
                         SIZE_Y));
@@ -45,7 +46,7 @@ class SetupTest {
     @Test
     void vonNeumannNeighborCoordsMatchOffsets() {
         Setup setup = create(
-                BoundaryFactory.BoundaryType.PERIODIC,
+                BoundaryType.PERIODIC,
                 NeighborhoodFactory.NeighborhoodType.VONNEUMANN);
         int x = 4;
         int y = 3;
@@ -61,7 +62,7 @@ class SetupTest {
     @Test
     void mooreNeighborCoordsMatchOffsets() {
         Setup setup = create(
-                BoundaryFactory.BoundaryType.PERIODIC,
+                BoundaryType.PERIODIC,
                 NeighborhoodFactory.NeighborhoodType.MOORE);
         int x = 5;
         int y = 4;
@@ -84,9 +85,9 @@ class SetupTest {
     }
 
     private static Setup create(
-            BoundaryFactory.BoundaryType boundary,
+            BoundaryType boundary,
             NeighborhoodFactory.NeighborhoodType neighborhood) {
-        if (boundary == BoundaryFactory.BoundaryType.FIXED) {
+        if (boundary == BoundaryType.FIXED) {
             return new Setup(boundary, neighborhood, SIZE_X, SIZE_Y, 0);
         }
         return new Setup(boundary, neighborhood, SIZE_X, SIZE_Y);

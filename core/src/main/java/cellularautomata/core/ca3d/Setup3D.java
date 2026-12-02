@@ -1,5 +1,8 @@
 package cellularautomata.core.ca3d;
 
+import cellularautomata.core.BoundaryType;
+import cellularautomata.core.BoundaryWiring;
+
 /**
  * Boundary + neighborhood setup for a 3D CA. Parallel to {@link Setup}.
  */
@@ -20,25 +23,18 @@ public class Setup3D {
      * @param sizeZ        logical size in z
      * @param parameters   FIXED needs a constant value as {@code parameters[0]}
      */
-    public Setup3D(BoundaryFactory3D.BoundaryType boundaryType,
+    public Setup3D(BoundaryType boundaryType,
                    NeighborhoodFactory3D.NeighborhoodType n,
                    int sizeX, int sizeY, int sizeZ,
                    double... parameters) {
         neighborhood = NeighborhoodFactory3D.generate(n);
 
-        switch (boundaryType) {
-            case PERIODIC:
-                boundary = BoundaryFactory3D.generatePeriodicBoundary(neighborhood);
-                break;
-            case FIXED:
-                boundary = BoundaryFactory3D.generateFixedBoundary(neighborhood, (int) parameters[0]);
-                break;
-            case REFLEXIVE:
-                boundary = BoundaryFactory3D.generateReflexiveBoundary(neighborhood);
-                break;
-            default:
-                throw new IllegalArgumentException("Unknown Boundary Type: " + boundaryType);
-        }
+        boundary = BoundaryWiring.create(
+                boundaryType,
+                () -> BoundaryFactory3D.generatePeriodicBoundary(neighborhood),
+                value -> BoundaryFactory3D.generateFixedBoundary(neighborhood, (int) value),
+                () -> BoundaryFactory3D.generateReflexiveBoundary(neighborhood),
+                parameters);
 
         int pad = boundary.getWidth();
         realSizeX = sizeX + 2 * pad;

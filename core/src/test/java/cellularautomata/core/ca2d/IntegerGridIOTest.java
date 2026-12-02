@@ -1,5 +1,6 @@
 package cellularautomata.core.ca2d;
 
+import cellularautomata.core.BoundaryType;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -23,7 +24,7 @@ class IntegerGridIOTest {
     @BeforeEach
     void setUp() {
         Setup setup = new Setup(
-                BoundaryFactory.BoundaryType.PERIODIC,
+                BoundaryType.PERIODIC,
                 NeighborhoodFactory.NeighborhoodType.VONNEUMANN,
                 3,
                 2);
@@ -130,7 +131,7 @@ class IntegerGridIOTest {
 
     private static IntegerCellularAutomata2D newBlankCa(int sizeX, int sizeY) {
         Setup setup = new Setup(
-                BoundaryFactory.BoundaryType.PERIODIC,
+                BoundaryType.PERIODIC,
                 NeighborhoodFactory.NeighborhoodType.VONNEUMANN,
                 sizeX,
                 sizeY);

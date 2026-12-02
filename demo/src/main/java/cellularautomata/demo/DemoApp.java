@@ -1,7 +1,7 @@
 package cellularautomata.demo;
 
-import cellularautomata.core.ca2d.BoundaryFactory;
 import cellularautomata.core.ca2d.ICellularAutomata;
+import cellularautomata.core.BoundaryType;
 import cellularautomata.core.LookupTable;
 import cellularautomata.core.LookupTableFactory;
 import cellularautomata.core.ca2d.NeighborhoodFactory;
@@ -355,7 +355,7 @@ public class DemoApp extends Application {
         return switch (example) {
             case GAME_OF_LIFE -> {
                 Setup setup = new Setup(
-                        BoundaryFactory.BoundaryType.PERIODIC,
+                        BoundaryType.PERIODIC,
                         NeighborhoodFactory.NeighborhoodType.MOORE,
                         size, size);
                 yield new Created(
@@ -364,7 +364,7 @@ public class DemoApp extends Application {
             }
             case FALLING_SAND -> {
                 Setup setup = new Setup(
-                        BoundaryFactory.BoundaryType.PERIODIC,
+                        BoundaryType.PERIODIC,
                         NeighborhoodFactory.NeighborhoodType.MARGOLUS,
                         size, size);
                 yield new Created(
@@ -373,7 +373,7 @@ public class DemoApp extends Application {
             }
             case FOREST_FIRE -> {
                 Setup setup = new Setup(
-                        BoundaryFactory.BoundaryType.PERIODIC,
+                        BoundaryType.PERIODIC,
                         NeighborhoodFactory.NeighborhoodType.VONNEUMANN,
                         size, size);
                 yield new Created(
@@ -382,7 +382,7 @@ public class DemoApp extends Application {
             }
             case LANGTONS_ANT -> {
                 Setup setup = new Setup(
-                        BoundaryFactory.BoundaryType.PERIODIC,
+                        BoundaryType.PERIODIC,
                         NeighborhoodFactory.NeighborhoodType.VONNEUMANN,
                         size, size);
                 yield new Created(
@@ -391,7 +391,7 @@ public class DemoApp extends Application {
             }
             case HPP -> {
                 Setup setup = new Setup(
-                        BoundaryFactory.BoundaryType.PERIODIC,
+                        BoundaryType.PERIODIC,
                         NeighborhoodFactory.NeighborhoodType.VONNEUMANN,
                         size, size);
                 yield new Created(
@@ -402,7 +402,7 @@ public class DemoApp extends Application {
             }
             case PARITY -> {
                 Setup setup = new Setup(
-                        BoundaryFactory.BoundaryType.PERIODIC,
+                        BoundaryType.PERIODIC,
                         NeighborhoodFactory.NeighborhoodType.VONNEUMANN,
                         size, size);
                 yield new Created(
@@ -411,7 +411,7 @@ public class DemoApp extends Application {
             }
             case TIME_TUNNEL -> {
                 Setup setup = new Setup(
-                        BoundaryFactory.BoundaryType.PERIODIC,
+                        BoundaryType.PERIODIC,
                         NeighborhoodFactory.NeighborhoodType.VONNEUMANN,
                         size, size);
                 yield new Created(
@@ -420,7 +420,7 @@ public class DemoApp extends Application {
             }
             case WEST -> {
                 Setup setup = new Setup(
-                        BoundaryFactory.BoundaryType.PERIODIC,
+                        BoundaryType.PERIODIC,
                         NeighborhoodFactory.NeighborhoodType.VONNEUMANN,
                         size, size);
                 yield new Created(
@@ -429,7 +429,7 @@ public class DemoApp extends Application {
             }
             case DIFFUSION -> {
                 Setup setup = new Setup(
-                        BoundaryFactory.BoundaryType.PERIODIC,
+                        BoundaryType.PERIODIC,
                         NeighborhoodFactory.NeighborhoodType.VONNEUMANN,
                         size, size);
                 yield new Created(
@@ -438,7 +438,7 @@ public class DemoApp extends Application {
             }
             case HEIGHT_FIELD_WATER -> {
                 Setup setup = new Setup(
-                        BoundaryFactory.BoundaryType.PERIODIC,
+                        BoundaryType.PERIODIC,
                         NeighborhoodFactory.NeighborhoodType.VONNEUMANN,
                         size, size);
                 yield new Created(
@@ -447,7 +447,7 @@ public class DemoApp extends Application {
             }
             case CYCLIC -> {
                 Setup setup = new Setup(
-                        BoundaryFactory.BoundaryType.PERIODIC,
+                        BoundaryType.PERIODIC,
                         NeighborhoodFactory.NeighborhoodType.MOORE,
                         size, size);
                 yield new Created(
@@ -457,7 +457,7 @@ public class DemoApp extends Application {
             }
             case BRIANS_BRAIN -> {
                 Setup setup = new Setup(
-                        BoundaryFactory.BoundaryType.PERIODIC,
+                        BoundaryType.PERIODIC,
                         NeighborhoodFactory.NeighborhoodType.MOORE,
                         size, size);
                 yield new Created(
@@ -466,7 +466,7 @@ public class DemoApp extends Application {
             }
             case GENETIC_CA -> {
                 Setup setup = new Setup(
-                        BoundaryFactory.BoundaryType.REFLEXIVE,
+                        BoundaryType.REFLEXIVE,
                         NeighborhoodFactory.NeighborhoodType.VONNEUMANN,
                         size, size);
                 GeneticCellularAutomata genetic = new GeneticCellularAutomata(

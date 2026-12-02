@@ -1,8 +1,7 @@
 package cellularautomata.cli;
 
-import cellularautomata.core.ca2d.BoundaryFactory;
-import cellularautomata.core.ca3d.BoundaryFactory3D;
 import cellularautomata.core.ca2d.ICellularAutomata;
+import cellularautomata.core.BoundaryType;
 import cellularautomata.core.ca3d.ICellularAutomata3D;
 import cellularautomata.core.LookupTable;
 import cellularautomata.core.LookupTableFactory;
@@ -69,7 +68,7 @@ public final class ExampleFactory {
         return switch (caId) {
             case "life-3d" -> {
                 Setup3D setup = new Setup3D(
-                        BoundaryFactory3D.BoundaryType.PERIODIC,
+                        BoundaryType.PERIODIC,
                         NeighborhoodFactory3D.NeighborhoodType.MOORE,
                         size, size, size);
                 yield new Life3D(size, size, size, setup);
@@ -88,91 +87,91 @@ public final class ExampleFactory {
         return switch (caId) {
             case "game-of-life" -> {
                 Setup setup = new Setup(
-                        BoundaryFactory.BoundaryType.PERIODIC,
+                        BoundaryType.PERIODIC,
                         NeighborhoodFactory.NeighborhoodType.MOORE,
                         size, size);
                 yield new GameOfLife(size, size, setup, 0);
             }
             case "falling-sand" -> {
                 Setup setup = new Setup(
-                        BoundaryFactory.BoundaryType.PERIODIC,
+                        BoundaryType.PERIODIC,
                         NeighborhoodFactory.NeighborhoodType.MARGOLUS,
                         size, size);
                 yield new FallingSand(size, size, setup);
             }
             case "forest-fire" -> {
                 Setup setup = new Setup(
-                        BoundaryFactory.BoundaryType.PERIODIC,
+                        BoundaryType.PERIODIC,
                         NeighborhoodFactory.NeighborhoodType.VONNEUMANN,
                         size, size);
                 yield new ForestFire(size, size, setup);
             }
             case "langtons-ant" -> {
                 Setup setup = new Setup(
-                        BoundaryFactory.BoundaryType.PERIODIC,
+                        BoundaryType.PERIODIC,
                         NeighborhoodFactory.NeighborhoodType.VONNEUMANN,
                         size, size);
                 yield new LangtonsAnt(size, size, setup, LANGTON_ANTS);
             }
             case "hpp" -> {
                 Setup setup = new Setup(
-                        BoundaryFactory.BoundaryType.PERIODIC,
+                        BoundaryType.PERIODIC,
                         NeighborhoodFactory.NeighborhoodType.VONNEUMANN,
                         size, size);
                 yield new HPP(size, size, setup);
             }
             case "parity" -> {
                 Setup setup = new Setup(
-                        BoundaryFactory.BoundaryType.PERIODIC,
+                        BoundaryType.PERIODIC,
                         NeighborhoodFactory.NeighborhoodType.VONNEUMANN,
                         size, size);
                 yield new Parity(size, size, setup);
             }
             case "time-tunnel" -> {
                 Setup setup = new Setup(
-                        BoundaryFactory.BoundaryType.PERIODIC,
+                        BoundaryType.PERIODIC,
                         NeighborhoodFactory.NeighborhoodType.VONNEUMANN,
                         size, size);
                 yield new TimeTunnel(size, size, setup);
             }
             case "west" -> {
                 Setup setup = new Setup(
-                        BoundaryFactory.BoundaryType.PERIODIC,
+                        BoundaryType.PERIODIC,
                         NeighborhoodFactory.NeighborhoodType.VONNEUMANN,
                         size, size);
                 yield new West(size, size, setup);
             }
             case "diffusion" -> {
                 Setup setup = new Setup(
-                        BoundaryFactory.BoundaryType.PERIODIC,
+                        BoundaryType.PERIODIC,
                         NeighborhoodFactory.NeighborhoodType.VONNEUMANN,
                         size, size);
                 yield new Diffusion(size, size, setup);
             }
             case "height-field-water" -> {
                 Setup setup = new Setup(
-                        BoundaryFactory.BoundaryType.PERIODIC,
+                        BoundaryType.PERIODIC,
                         NeighborhoodFactory.NeighborhoodType.VONNEUMANN,
                         size, size);
                 yield new HeightFieldWater(size, size, setup);
             }
             case "cyclic" -> {
                 Setup setup = new Setup(
-                        BoundaryFactory.BoundaryType.PERIODIC,
+                        BoundaryType.PERIODIC,
                         NeighborhoodFactory.NeighborhoodType.MOORE,
                         size, size);
                 yield new Cyclic(size, size, setup);
             }
             case "brians-brain" -> {
                 Setup setup = new Setup(
-                        BoundaryFactory.BoundaryType.PERIODIC,
+                        BoundaryType.PERIODIC,
                         NeighborhoodFactory.NeighborhoodType.MOORE,
                         size, size);
                 yield new BriansBrain(size, size, setup);
             }
             case "emoticon-hodge" -> {
                 Setup setup = new Setup(
-                        BoundaryFactory.BoundaryType.PERIODIC,
+                        BoundaryType.PERIODIC,
                         NeighborhoodFactory.NeighborhoodType.MOORE,
                         size, size);
                 HodgePodge ca = new HodgePodge(
@@ -182,7 +181,7 @@ public final class ExampleFactory {
             }
             case "genetic-ca" -> {
                 Setup setup = new Setup(
-                        BoundaryFactory.BoundaryType.REFLEXIVE,
+                        BoundaryType.REFLEXIVE,
                         NeighborhoodFactory.NeighborhoodType.VONNEUMANN,
                         size, size);
                 GeneticCellularAutomata genetic = new GeneticCellularAutomata(

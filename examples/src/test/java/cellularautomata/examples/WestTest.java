@@ -1,7 +1,7 @@
 package cellularautomata.examples;
 
-import cellularautomata.core.ca2d.BoundaryFactory;
 import cellularautomata.core.ca2d.NeighborhoodFactory;
+import cellularautomata.core.BoundaryType;
 import cellularautomata.core.ca2d.Setup;
 import org.junit.jupiter.api.Test;
 
@@ -13,7 +13,7 @@ class WestTest {
     void singleOneMovesWestEachStep() {
         int size = 8;
         Setup setup = new Setup(
-                BoundaryFactory.BoundaryType.PERIODIC,
+                BoundaryType.PERIODIC,
                 NeighborhoodFactory.NeighborhoodType.VONNEUMANN,
                 size,
                 size);

@@ -1,7 +1,7 @@
 package cellularautomata.examples;
 
-import cellularautomata.core.ca2d.BoundaryFactory;
 import cellularautomata.core.ca2d.NeighborhoodFactory;
+import cellularautomata.core.BoundaryType;
 import cellularautomata.core.ca2d.Setup;
 import org.junit.jupiter.api.Test;
 
@@ -47,7 +47,7 @@ class GameOfLifeTest {
 
     private static GameOfLife blank(int sizeX, int sizeY) {
         Setup setup = new Setup(
-                BoundaryFactory.BoundaryType.PERIODIC,
+                BoundaryType.PERIODIC,
                 NeighborhoodFactory.NeighborhoodType.MOORE,
                 sizeX,
                 sizeY);

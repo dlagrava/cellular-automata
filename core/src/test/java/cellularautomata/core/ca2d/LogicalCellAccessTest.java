@@ -1,5 +1,6 @@
 package cellularautomata.core.ca2d;
 
+import cellularautomata.core.BoundaryType;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -13,7 +14,7 @@ class LogicalCellAccessTest {
     @BeforeEach
     void setUp() {
         Setup setup = new Setup(
-                BoundaryFactory.BoundaryType.PERIODIC,
+                BoundaryType.PERIODIC,
                 NeighborhoodFactory.NeighborhoodType.VONNEUMANN,
                 5,
                 4);
