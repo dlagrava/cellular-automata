@@ -1,5 +1,7 @@
 package cellularautomata.core.ca3d;
 
+import cellularautomata.core.OffsetNeighborhoods;
+
 /**
  * Von Neumann neighborhood in 3D: self + 6 face-adjacent cells (Manhattan radius 1).
  * Order: self, +x, -x, +y, -y, +z, -z.
@@ -23,12 +25,7 @@ public class VonNeumannNeighborhood3D implements INeighborhood3D {
 
     @Override
     public int[][] getNeighborIndices(int x, int y, int z) {
-        for (int i = 0; i < OFFSETS.length; i++) {
-            neighbors[i][0] = x + OFFSETS[i][0];
-            neighbors[i][1] = y + OFFSETS[i][1];
-            neighbors[i][2] = z + OFFSETS[i][2];
-        }
-        return neighbors;
+        return OffsetNeighborhoods.apply3D(x, y, z, OFFSETS, neighbors);
     }
 
     @Override

@@ -1,5 +1,7 @@
 package cellularautomata.core.ca2d;
 
+import cellularautomata.core.OffsetNeighborhoods;
+
 /**
  * Moore (D2Q9) neighborhood. Neighbor order:
  * <pre>
@@ -30,11 +32,7 @@ public class MooreNeighborhood implements INeighborhood {
     private final int[][] neighbors = new int[OFFSETS.length][2];
 
     public int[][] getNeighborIndices(int x, int y) {
-        for (int i = 0; i < OFFSETS.length; i++) {
-            neighbors[i][0] = x + OFFSETS[i][0];
-            neighbors[i][1] = y + OFFSETS[i][1];
-        }
-        return neighbors;
+        return OffsetNeighborhoods.apply2D(x, y, OFFSETS, neighbors);
     }
 
     public int getTotalNeighborNumber() {
