@@ -26,35 +26,24 @@ public class FixedBoundary implements IBoundary {
      * @param ca
      */
     public void computeBorders(int[][] ca) {
-        int sizeX = ca.length;
-        int sizeY = ca[0].length;
         int stored = (int) value;
-
-        for (int iL = 0; iL < width; iL++) {
-            for (int iX = 0; iX < sizeX; iX++) {
-                ca[iX][iL] = stored;
-                ca[iX][sizeY - 1 - iL] = stored;
-            }
-            for (int iY = 0; iY < sizeY; iY++) {
-                ca[iL][iY] = stored;
-                ca[sizeX - 1 - iL][iY] = stored;
-            }
-
-        }
+        apply(ca.length, ca[0].length, (x, y) -> ca[x][y] = stored);
     }
 
     public void computeBorders(double[][] ca) {
-        int sizeX = ca.length;
-        int sizeY = ca[0].length;
+        double stored = value;
+        apply(ca.length, ca[0].length, (x, y) -> ca[x][y] = stored);
+    }
 
+    private void apply(int sizeX, int sizeY, CellSet set) {
         for (int iL = 0; iL < width; iL++) {
             for (int iX = 0; iX < sizeX; iX++) {
-                ca[iX][iL] = value;
-                ca[iX][sizeY - 1 - iL] = value;
+                set.accept(iX, iL);
+                set.accept(iX, sizeY - 1 - iL);
             }
             for (int iY = 0; iY < sizeY; iY++) {
-                ca[iL][iY] = value;
-                ca[sizeX - 1 - iL][iY] = value;
+                set.accept(iL, iY);
+                set.accept(sizeX - 1 - iL, iY);
             }
         }
     }
@@ -77,5 +66,9 @@ public class FixedBoundary implements IBoundary {
         this.value = value;
     }
 
+    @FunctionalInterface
+    private interface CellSet {
+        void accept(int x, int y);
+    }
 
 }

@@ -46,13 +46,13 @@ public abstract class IntegerCellularAutomata2D implements ICellularAutomata {
         sizeX = sizeX_;
         sizeY = sizeY_;
         setup = setup_;
-        // computing the real sizes of our tables
-        realSizeX = setup_.getX();
-        realSizeY = setup_.getY();
-        // setting the values to iterate only inside the CA,  not the borders
-        xStart = yStart = setup_.getBoundaryWidth();
-        xEnd = realSizeX - xStart;
-        yEnd = realSizeY - yStart;
+        CaGeometry2D.Bounds bounds = CaGeometry2D.initBoundsFromSetup(setup_);
+        realSizeX = bounds.realSizeX;
+        realSizeY = bounds.realSizeY;
+        xStart = bounds.xStart;
+        yStart = bounds.yStart;
+        xEnd = bounds.xEnd;
+        yEnd = bounds.yEnd;
 
         // allocation of memory for the CA and temporary arrays
         cells = new int[realSizeX][realSizeY];
@@ -159,7 +159,7 @@ public abstract class IntegerCellularAutomata2D implements ICellularAutomata {
         int width = setup.getBoundaryWidth();
         for (int iX = width; iX < realSizeX - width; iX++) {
             for (int iY = width; iY < realSizeY - width; iY++) {
-                values[iX - width][iY - width] = cells[iX][iY];
+                values[CaGeometry2D.toLogical(iX, width)][CaGeometry2D.toLogical(iY, width)] = cells[iX][iY];
             }
         }
         return values;
@@ -199,9 +199,9 @@ public abstract class IntegerCellularAutomata2D implements ICellularAutomata {
      * @param value cell value
      */
     public void setValue(int x, int y, int value) {
-        requireLogicalInBounds(x, y);
+        CaGeometry2D.requireLogicalInBounds(x, y, sizeX, sizeY);
         int width = setup.getBoundaryWidth();
-        cells[x + width][y + width] = value;
+        cells[CaGeometry2D.toPadded(x, width)][CaGeometry2D.toPadded(y, width)] = value;
     }
 
     /**
@@ -212,9 +212,9 @@ public abstract class IntegerCellularAutomata2D implements ICellularAutomata {
      * @return cell value
      */
     public int getValue(int x, int y) {
-        requireLogicalInBounds(x, y);
+        CaGeometry2D.requireLogicalInBounds(x, y, sizeX, sizeY);
         int width = setup.getBoundaryWidth();
-        return cells[x + width][y + width];
+        return cells[CaGeometry2D.toPadded(x, width)][CaGeometry2D.toPadded(y, width)];
     }
 
     /**
@@ -229,13 +229,6 @@ public abstract class IntegerCellularAutomata2D implements ICellularAutomata {
      */
     protected int getCell(int x, int y) {
         return cells[x][y];
-    }
-
-    private void requireLogicalInBounds(int x, int y) {
-        if (x < 0 || x >= sizeX || y < 0 || y >= sizeY) {
-            throw new IndexOutOfBoundsException(
-                    "logical (" + x + "," + y + ") outside [0," + sizeX + ")×[0," + sizeY + ")");
-        }
     }
 
 }
