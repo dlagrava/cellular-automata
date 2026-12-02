@@ -16,33 +16,22 @@ public class ReflexiveBoundary implements IBoundary {
     }
 
     public void computeBorders(int[][] ca) {
-
-        // for each site of the border
-        for (int i = 0; i < width; i++) {
-            for (int iX = 0; iX < ca.length; iX++) {
-                ca[iX][width - i - 1] = ca[iX][width + i + 1];
-                ca[iX][ca[iX].length - i - 1] = ca[iX][ca[iX].length - width - i - 2];
-            }
-
-            for (int iY = 0; iY < ca[0].length; iY++) {
-                ca[width - i - 1][iY] = ca[width + i + 1][iY];
-                ca[ca.length - i - 1][iY] = ca[ca.length - i - 2][iY];
-            }
-        }
-
-
+        apply(ca.length, ca[0].length, (tx, ty, fx, fy) -> ca[tx][ty] = ca[fx][fy]);
     }
 
     public void computeBorders(double[][] ca) {
-        for (int i = 0; i < width; i++) {
-            for (int iX = 0; iX < ca.length; iX++) {
-                ca[iX][width - i - 1] = ca[iX][width + i + 1];
-                ca[iX][ca[iX].length - i - 1] = ca[iX][ca[iX].length - width - i - 2];
-            }
+        apply(ca.length, ca[0].length, (tx, ty, fx, fy) -> ca[tx][ty] = ca[fx][fy]);
+    }
 
-            for (int iY = 0; iY < ca[0].length; iY++) {
-                ca[width - i - 1][iY] = ca[width + i + 1][iY];
-                ca[ca.length - i - 1][iY] = ca[ca.length - i - 2][iY];
+    private void apply(int sizeX, int sizeY, CellCopy copy) {
+        for (int i = 0; i < width; i++) {
+            for (int iX = 0; iX < sizeX; iX++) {
+                copy.accept(iX, width - i - 1, iX, width + i + 1);
+                copy.accept(iX, sizeY - i - 1, iX, sizeY - width - i - 2);
+            }
+            for (int iY = 0; iY < sizeY; iY++) {
+                copy.accept(width - i - 1, iY, width + i + 1, iY);
+                copy.accept(sizeX - i - 1, iY, sizeX - i - 2, iY);
             }
         }
     }
@@ -53,6 +42,11 @@ public class ReflexiveBoundary implements IBoundary {
 
     public void setValue(double value) {
         throw new UnsupportedOperationException("Not supported yet.");
+    }
+
+    @FunctionalInterface
+    private interface CellCopy {
+        void accept(int toX, int toY, int fromX, int fromY);
     }
 
 }

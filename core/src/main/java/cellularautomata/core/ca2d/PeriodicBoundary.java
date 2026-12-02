@@ -20,35 +20,22 @@ public class PeriodicBoundary implements IBoundary {
     }
 
     public void computeBorders(int[][] ca) {
-        int sizeX = ca.length;
-        int sizeY = ca[0].length;
-        // north and south border exchange their values
-        for (int iL = 0; iL < width; iL++) {
-            for (int iX = 0; iX < sizeX; iX++) {
-                ca[iX][iL] = ca[iX][sizeY - iL - 2];
-                ca[iX][sizeY - 1 - iL] = ca[iX][iL + 1];
-            }
-            // then western and eastern values
-            for (int iY = 0; iY < sizeY; iY++) {
-                ca[iL][iY] = ca[sizeX - iL - 2][iY];
-                ca[sizeX - 1 - iL][iY] = ca[iL + 1][iY];
-            }
-
-        }
-
+        apply(ca.length, ca[0].length, (tx, ty, fx, fy) -> ca[tx][ty] = ca[fx][fy]);
     }
 
     public void computeBorders(double[][] ca) {
-        int sizeX = ca.length;
-        int sizeY = ca[0].length;
+        apply(ca.length, ca[0].length, (tx, ty, fx, fy) -> ca[tx][ty] = ca[fx][fy]);
+    }
+
+    private void apply(int sizeX, int sizeY, CellCopy copy) {
         for (int iL = 0; iL < width; iL++) {
             for (int iX = 0; iX < sizeX; iX++) {
-                ca[iX][iL] = ca[iX][sizeY - iL - 2];
-                ca[iX][sizeY - 1 - iL] = ca[iX][iL + 1];
+                copy.accept(iX, iL, iX, sizeY - iL - 2);
+                copy.accept(iX, sizeY - 1 - iL, iX, iL + 1);
             }
             for (int iY = 0; iY < sizeY; iY++) {
-                ca[iL][iY] = ca[sizeX - iL - 2][iY];
-                ca[sizeX - 1 - iL][iY] = ca[iL + 1][iY];
+                copy.accept(iL, iY, sizeX - iL - 2, iY);
+                copy.accept(sizeX - 1 - iL, iY, iL + 1, iY);
             }
         }
     }
@@ -59,6 +46,11 @@ public class PeriodicBoundary implements IBoundary {
 
     public void setValue(double value) {
         throw new UnsupportedOperationException("Not supported yet.");
+    }
+
+    @FunctionalInterface
+    private interface CellCopy {
+        void accept(int toX, int toY, int fromX, int fromY);
     }
 
 }
