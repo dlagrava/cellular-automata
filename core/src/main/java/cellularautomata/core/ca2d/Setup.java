@@ -61,6 +61,30 @@ public class Setup {
     }
 
     /**
+     * Constructor that injects a custom neighborhood (non-Margolus).
+     *
+     * @param boundaryType must be one of the available IBoundary implementing classes
+     * @param neighborhood custom neighborhood instance (e.g. wind-biased stencil)
+     * @param sizeX        desired size of the automata in x
+     * @param sizeY        desired size of the automata in y
+     * @param parameters   if there is need for additional information only (example: FixedBoundary needs a value to get fixed to).
+     */
+    public Setup(BoundaryType boundaryType, INeighborhood neighborhood, int sizeX, int sizeY, double... parameters) {
+        this.neighborhood = neighborhood;
+        this.margolusGrid = null;
+
+        boundary = BoundaryWiring.create(
+                boundaryType,
+                () -> BoundaryFactory.generatePeriodicBoundary(neighborhood),
+                value -> BoundaryFactory.generateFixedBoundary(neighborhood, value),
+                () -> BoundaryFactory.generateReflexiveBoundary(neighborhood),
+                parameters);
+
+        realSizeX = sizeX + 2 * boundary.getWidth();
+        realSizeY = sizeY + 2 * boundary.getWidth();
+    }
+
+    /**
      * Count the number of cells in the boundary (depends on the neighborhood)
      *
      * @return
