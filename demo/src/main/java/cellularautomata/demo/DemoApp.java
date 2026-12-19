@@ -1,9 +1,10 @@
 package cellularautomata.demo;
 
-import cellularautomata.core.ca2d.ICellularAutomata;
 import cellularautomata.core.BoundaryType;
 import cellularautomata.core.LookupTable;
 import cellularautomata.core.LookupTableFactory;
+import cellularautomata.core.ca2d.ICellularAutomata;
+import cellularautomata.core.ca2d.IExporter;
 import cellularautomata.core.ca2d.NeighborhoodFactory;
 import cellularautomata.core.ca2d.Setup;
 import cellularautomata.display.BlueColorMap;
@@ -20,6 +21,7 @@ import cellularautomata.examples.ForestFire;
 import cellularautomata.examples.GameOfLife;
 import cellularautomata.examples.HPP;
 import cellularautomata.examples.HeightFieldWater;
+import cellularautomata.examples.HexLife;
 import cellularautomata.examples.LangtonsAnt;
 import cellularautomata.examples.Parity;
 import cellularautomata.examples.TimeTunnel;
@@ -37,6 +39,7 @@ import javafx.scene.control.Slider;
 import javafx.scene.control.Spinner;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
+import javafx.scene.image.WritableImage;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -64,6 +67,7 @@ public class DemoApp extends Application {
 
     private enum Example {
         GAME_OF_LIFE("Game of Life"),
+        HEX_LIFE("Hex Life B2/S34"),
         FALLING_SAND("Falling Sand"),
         FOREST_FIRE("Forest Fire"),
         LANGTONS_ANT("Langton's Ant"),
@@ -115,7 +119,8 @@ public class DemoApp extends Application {
     private final Object caLock = new Object();
 
     private ICellularAutomata ca;
-    private CanvasExporter exporter;
+    private IExporter exporter;
+    private WritableImage displayImage;
     private ImageView imageView;
     private ComboBox<Example> examplePicker;
     private Spinner<Integer> sizeSpinner;
@@ -341,8 +346,9 @@ public class DemoApp extends Application {
             Created created = createExample(example, size);
             ca = created.ca;
             exporter = created.exporter;
+            displayImage = created.image;
             ca.exportValues(exporter);
-            imageView.setImage(exporter.getImage());
+            imageView.setImage(displayImage);
         }
         setHppPanelVisible(example == Example.HPP);
         stage.setTitle("Cellular Automata — " + example);
@@ -361,6 +367,16 @@ public class DemoApp extends Application {
                 yield new Created(
                         new GameOfLife(size, size, setup, 0),
                         new CanvasExporter(size, size, new GrayLevelColorMap(0, 1), PIXEL_SCALE));
+            }
+            case HEX_LIFE -> {
+                int even = Math.max(2, size & ~1);
+                Setup setup = new Setup(
+                        BoundaryType.PERIODIC,
+                        NeighborhoodFactory.NeighborhoodType.HEX,
+                        even, even);
+                yield new Created(
+                        new HexLife(even, even, setup),
+                        new HexCanvasExporter(even, even, new GrayLevelColorMap(0, 1), PIXEL_SCALE));
             }
             case FALLING_SAND -> {
                 Setup setup = new Setup(
@@ -491,7 +507,14 @@ public class DemoApp extends Application {
         }
     }
 
-    private record Created(ICellularAutomata ca, CanvasExporter exporter) {
+    private record Created(ICellularAutomata ca, IExporter exporter, WritableImage image) {
+        Created(ICellularAutomata ca, CanvasExporter exporter) {
+            this(ca, exporter, exporter.getImage());
+        }
+
+        Created(ICellularAutomata ca, HexCanvasExporter exporter) {
+            this(ca, exporter, exporter.getImage());
+        }
     }
 
     public static void main(String[] args) {

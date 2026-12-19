@@ -24,6 +24,7 @@ import cellularautomata.examples.ForestFire;
 import cellularautomata.examples.GameOfLife;
 import cellularautomata.examples.HPP;
 import cellularautomata.examples.HeightFieldWater;
+import cellularautomata.examples.HexLife;
 import cellularautomata.examples.HodgePodge;
 import cellularautomata.examples.LangtonsAnt;
 import cellularautomata.examples.Life3D;
@@ -108,6 +109,14 @@ public final class ExampleFactory {
                         NeighborhoodFactory.NeighborhoodType.MOORE,
                         size, size);
                 yield new GameOfLife(size, size, setup, 0);
+            }
+            case "hex-life" -> {
+                int even = Math.max(2, size & ~1);
+                Setup setup = new Setup(
+                        BoundaryType.PERIODIC,
+                        NeighborhoodFactory.NeighborhoodType.HEX,
+                        even, even);
+                yield new HexLife(even, even, setup);
             }
             case "falling-sand" -> {
                 Setup setup = new Setup(
@@ -224,7 +233,7 @@ public final class ExampleFactory {
      */
     public static ColorMap colorMap(String caId) {
         return switch (caId) {
-            case "game-of-life", "west", "life-3d" -> new GrayLevelColorMap(0, 1);
+            case "game-of-life", "hex-life", "west", "life-3d" -> new GrayLevelColorMap(0, 1);
             case "falling-sand" -> new IndexedColorMap(0xF5F0E6, 0xC4A35A, 0x2E2E2E);
             case "forest-fire", "wind-forest-fire" -> new IndexedColorMap(0x2B2118, 0x2E7D32, 0xE65100);
             case "langtons-ant" -> new HotColorMap(0, LANGTON_ANTS);
