@@ -30,7 +30,11 @@ import cellularautomata.examples.Life3D;
 import cellularautomata.examples.Parity;
 import cellularautomata.examples.TimeTunnel;
 import cellularautomata.examples.West;
+import cellularautomata.examples.windforestfire.WindForestFire;
+import cellularautomata.examples.windforestfire.WindNeighborhood;
 import evolutionaryAutomata.GeneticCellularAutomata;
+
+import java.util.Random;
 
 /**
  * Headless CA construction mirroring {@code DemoApp.createExample} without {@code CanvasExporter}.
@@ -44,6 +48,9 @@ public final class ExampleFactory {
     /** Ill threshold so states 0..N map 1:1 onto {@link EmojiTileImageWriter#FACE_COUNT} faces. */
     public static final int EMOTICON_N = EmojiTileImageWriter.FACE_COUNT - 1;
     private static final int EMOTICON_G = 1;
+    /** Match WindForestFireApp defaults so batch GIFs show clear downwind spread. */
+    public static final double DEFAULT_WIND_ANGLE_DEG = 0.0;
+    public static final double DEFAULT_WIND_SPEED = 0.75;
 
     /** Maps LUT integer codes to RGB the same way DemoApp does for genetic CA. */
     private static final ColorMap IDENTITY_RGB = new ColorMap(0, 1) {
@@ -78,6 +85,16 @@ public final class ExampleFactory {
     }
 
     /**
+     * Build wind-forest-fire with explicit wind / growth / lightning params.
+     */
+    public static ICellularAutomata createWindForestFire(
+            int size, double windAngleDeg, double windSpeed, double p, double f) {
+        WindNeighborhood wind = new WindNeighborhood(windAngleDeg, windSpeed);
+        Setup setup = new Setup(BoundaryType.PERIODIC, wind, size, size);
+        return new WindForestFire(size, size, setup, wind, p, f, new Random());
+    }
+
+    /**
      * Build a CA for the given CLI id and grid size.
      *
      * @param caId same ids as {@code BatchCli} {@code --ca} (e.g. {@code game-of-life})
@@ -106,6 +123,9 @@ public final class ExampleFactory {
                         size, size);
                 yield new ForestFire(size, size, setup);
             }
+            case "wind-forest-fire" -> createWindForestFire(
+                    size, DEFAULT_WIND_ANGLE_DEG, DEFAULT_WIND_SPEED,
+                    WindForestFire.DEFAULT_P, WindForestFire.DEFAULT_F);
             case "langtons-ant" -> {
                 Setup setup = new Setup(
                         BoundaryType.PERIODIC,
@@ -206,7 +226,7 @@ public final class ExampleFactory {
         return switch (caId) {
             case "game-of-life", "west", "life-3d" -> new GrayLevelColorMap(0, 1);
             case "falling-sand" -> new IndexedColorMap(0xF5F0E6, 0xC4A35A, 0x2E2E2E);
-            case "forest-fire" -> new IndexedColorMap(0x2B2118, 0x2E7D32, 0xE65100);
+            case "forest-fire", "wind-forest-fire" -> new IndexedColorMap(0x2B2118, 0x2E7D32, 0xE65100);
             case "langtons-ant" -> new HotColorMap(0, LANGTON_ANTS);
             case "hpp" -> new HotColorMap(0, HPP.NORTH + HPP.SOUTH + HPP.EAST + HPP.WEST);
             case "parity" -> new HotColorMap(0, 1);
