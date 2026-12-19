@@ -16,13 +16,22 @@ public final class VolumeFramesCollector implements IStatsCollector3D {
 
     private final Path directory;
     private final ColorMap colorMap;
+    private final int cellPx;
     private ImageWriter sliceWriter;
     private ImageWriter maxProjWriter;
     private int midZ = -1;
 
     public VolumeFramesCollector(Path directory, ColorMap colorMap) {
+        this(directory, colorMap, 2);
+    }
+
+    public VolumeFramesCollector(Path directory, ColorMap colorMap, int cellPx) {
         this.directory = Objects.requireNonNull(directory, "directory");
         this.colorMap = Objects.requireNonNull(colorMap, "colorMap");
+        if (cellPx < 1) {
+            throw new IllegalArgumentException("cellPx must be >= 1: " + cellPx);
+        }
+        this.cellPx = cellPx;
     }
 
     @Override
@@ -31,8 +40,8 @@ public final class VolumeFramesCollector implements IStatsCollector3D {
         int sizeY = ca.getSizeY();
         int sizeZ = ca.getSizeZ();
         if (sliceWriter == null) {
-            sliceWriter = new ImageWriter(sizeX, sizeY, colorMap);
-            maxProjWriter = new ImageWriter(sizeX, sizeY, colorMap);
+            sliceWriter = new ImageWriter(sizeX, sizeY, colorMap, cellPx);
+            maxProjWriter = new ImageWriter(sizeX, sizeY, colorMap, cellPx);
             midZ = sizeZ / 2;
         }
 

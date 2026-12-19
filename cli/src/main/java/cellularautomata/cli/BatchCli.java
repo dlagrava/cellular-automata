@@ -9,6 +9,8 @@ import cellularautomata.cli.collectors.VolumeFramesCollector;
 import cellularautomata.core.ca2d.ICellularAutomata;
 import cellularautomata.core.ca3d.ICellularAutomata3D;
 import cellularautomata.core.ca2d.IStatsCollector;
+import cellularautomata.examples.windforestfire.WindForestFire;
+import cellularautomata.examples.windforestfire.WindNeighborhood;
 import evolutionaryAutomata.GeneticCellularAutomata;
 
 import java.io.IOException;
@@ -34,6 +36,7 @@ public final class BatchCli {
             "game-of-life",
             "falling-sand",
             "forest-fire",
+            "wind-forest-fire",
             "langtons-ant",
             "hpp",
             "parity",
@@ -58,6 +61,7 @@ public final class BatchCli {
     private static final int DEFAULT_EMOTICON_SIZE = 30;
     private static final int DEFAULT_LIFE3D_SIZE = 32;
     private static final int DEFAULT_STEPS = 100;
+    private static final int DEFAULT_PIXEL_SCALE = 2;
 
     private BatchCli() {
     }
@@ -155,7 +159,7 @@ public final class BatchCli {
             Path dir = Path.of(options.framesDir);
             Files.createDirectories(dir);
             List<IStatsCollector3D> collectors = List.of(
-                    new VolumeFramesCollector(dir, ExampleFactory.colorMap(options.ca)));
+                    new VolumeFramesCollector(dir, ExampleFactory.colorMap(options.ca), options.pixelScale));
             new BatchRunner3D().run(ca, options.steps, collectors);
             return 0;
         } catch (IOException e) {
@@ -179,7 +183,26 @@ public final class BatchCli {
                 case "--collect" -> options.collect = splitCsv(requireValue(args, ++i, "--collect"));
                 case "--out" -> options.out = requireValue(args, ++i, "--out");
                 case "--frames" -> options.framesDir = requireValue(args, ++i, "--frames");
+                case "--pixel-scale" -> options.pixelScale = parsePositiveInt(
+                        requireValue(args, ++i, "--pixel-scale"), "--pixel-scale");
                 case "--histogram-file" -> options.histogramFile = requireValue(args, ++i, "--histogram-file");
+                case "--wind-angle" -> {
+                    options.windAngleDeg = parseDouble(requireValue(args, ++i, "--wind-angle"), "--wind-angle");
+                    options.windParamsSet = true;
+                }
+                case "--wind-speed" -> {
+                    options.windSpeed = parseUnitInterval(
+                            requireValue(args, ++i, "--wind-speed"), "--wind-speed");
+                    options.windParamsSet = true;
+                }
+                case "--p" -> {
+                    options.growthP = parseUnitInterval(requireValue(args, ++i, "--p"), "--p");
+                    options.windParamsSet = true;
+                }
+                case "--f" -> {
+                    options.lightningF = parseUnitInterval(requireValue(args, ++i, "--f"), "--f");
+                    options.windParamsSet = true;
+                }
                 default -> throw new UsageException("Unknown argument: " + arg);
             }
         }
@@ -195,6 +218,10 @@ public final class BatchCli {
             throw new UsageException("Unknown --ca '" + options.ca + "'. Expected one of: " + String.join(", ", KNOWN_CA));
         }
         options.ca = caId;
+        if (options.windParamsSet && !"wind-forest-fire".equals(caId)) {
+            throw new UsageException(
+                    "--wind-angle / --wind-speed / --p / --f require --ca wind-forest-fire");
+        }
         if ("emoticon-hodge".equals(caId) && !options.sizeSet) {
             options.size = DEFAULT_EMOTICON_SIZE;
         }
@@ -215,6 +242,14 @@ public final class BatchCli {
     }
 
     private static ICellularAutomata createCa(Options options) {
+        if ("wind-forest-fire".equals(options.ca)) {
+            return ExampleFactory.createWindForestFire(
+                    options.size,
+                    options.windAngleDeg,
+                    options.windSpeed,
+                    options.growthP,
+                    options.lightningF);
+        }
         return ExampleFactory.create(options.ca, options.size);
     }
 
@@ -244,7 +279,8 @@ public final class BatchCli {
             if ("emoticon-hodge".equals(options.ca)) {
                 collectors.add(new EmoticonFramesCollector(dir, ExampleFactory.EMOTICON_N));
             } else {
-                collectors.add(new ImageFramesCollector(dir, ExampleFactory.colorMap(options.ca)));
+                collectors.add(new ImageFramesCollector(
+                        dir, ExampleFactory.colorMap(options.ca), options.pixelScale));
             }
         }
         return collectors;
@@ -281,6 +317,22 @@ public final class BatchCli {
         }
     }
 
+    private static double parseDouble(String raw, String flag) {
+        try {
+            return Double.parseDouble(raw);
+        } catch (NumberFormatException e) {
+            throw new UsageException(flag + " must be a number: " + raw);
+        }
+    }
+
+    private static double parseUnitInterval(String raw, String flag) {
+        double value = parseDouble(raw, flag);
+        if (value < 0.0 || value > 1.0) {
+            throw new UsageException(flag + " must be in [0, 1]: " + raw);
+        }
+        return value;
+    }
+
     private static List<String> splitCsv(String raw) {
         LinkedHashSet<String> ids = new LinkedHashSet<>();
         for (String part : raw.split(",")) {
@@ -303,7 +355,18 @@ public final class BatchCli {
         out.println("  --out               CSV path (stdout if omitted)");
         out.println("  --frames <dir>      write GIF frames (emoji tiles for emoticon-hodge;"
                 + " slice + max-proj for life-3d)");
+        out.println("  --pixel-scale N     GIF cell size in pixels (default " + DEFAULT_PIXEL_SCALE
+                + "; ignored for emoticon-hodge)");
         out.println("  --histogram-file    genetic-rules finish histogram path");
+        out.println("  --wind-angle DEG    wind-forest-fire: blow-to angle (default "
+                + ExampleFactory.DEFAULT_WIND_ANGLE_DEG + "; 0=+x, 90=+y)");
+        out.println("  --wind-speed S      wind-forest-fire: speed in [0, "
+                + WindNeighborhood.MAX_SPEED + "] (default "
+                + ExampleFactory.DEFAULT_WIND_SPEED + ")");
+        out.println("  --p P               wind-forest-fire: growth prob in [0, 1] (default "
+                + WindForestFire.DEFAULT_P + ")");
+        out.println("  --f F               wind-forest-fire: lightning prob in [0, 1] (default "
+                + WindForestFire.DEFAULT_F + ")");
         out.println("  -h, --help          show this help");
     }
 
@@ -316,7 +379,13 @@ public final class BatchCli {
         List<String> collect = List.of();
         String out;
         String framesDir;
+        int pixelScale = DEFAULT_PIXEL_SCALE;
         String histogramFile;
+        boolean windParamsSet;
+        double windAngleDeg = ExampleFactory.DEFAULT_WIND_ANGLE_DEG;
+        double windSpeed = ExampleFactory.DEFAULT_WIND_SPEED;
+        double growthP = WindForestFire.DEFAULT_P;
+        double lightningF = WindForestFire.DEFAULT_F;
     }
 
     private static final class UsageException extends RuntimeException {

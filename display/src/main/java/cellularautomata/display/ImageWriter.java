@@ -21,15 +21,27 @@ public class ImageWriter implements IExporter {
 
     private final int width;
     private final int height;
+    private final int cellPx;
     private final BufferedImage image;
     private final ColorMap colorMap;
     private String fileName;
     private boolean isDynamic = false; // recompute the color map if needed
 
     public ImageWriter(int width, int height, ColorMap colorMap) {
+        this(width, height, colorMap, 1);
+    }
+
+    /**
+     * @param cellPx pixels per cell edge ({@code n×n} screen pixels per CA cell)
+     */
+    public ImageWriter(int width, int height, ColorMap colorMap, int cellPx) {
+        if (cellPx < 1) {
+            throw new IllegalArgumentException("cellPx must be >= 1: " + cellPx);
+        }
         this.width = width;
         this.height = height;
-        image = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
+        this.cellPx = cellPx;
+        image = new BufferedImage(width * cellPx, height * cellPx, BufferedImage.TYPE_INT_RGB);
         this.colorMap = colorMap;
     }
 
@@ -50,7 +62,7 @@ public class ImageWriter implements IExporter {
             // writing the data in the image
             for (int i = 0; i < width; i++) {
                 for (int j = 0; j < height; j++) {
-                    image.setRGB(i, j, colorMap.convertValue(values[i][j]));
+                    fillCell(i, j, colorMap.convertValue(values[i][j]));
                 }
             }
             ImageIO.write(image, "gif", stream);
@@ -73,13 +85,23 @@ public class ImageWriter implements IExporter {
             }
             for (int i = 0; i < width; i++) {
                 for (int j = 0; j < height; j++) {
-                    image.setRGB(i, j, colorMap.convertValue(values[i][j]));
+                    fillCell(i, j, colorMap.convertValue(values[i][j]));
                 }
             }
             ImageIO.write(image, "gif", stream);
 
         } catch (IOException ex) {
             Logger.getLogger(ImageWriter.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }
+
+    private void fillCell(int cellX, int cellY, int rgb) {
+        int px = cellX * cellPx;
+        int py = cellY * cellPx;
+        for (int dx = 0; dx < cellPx; dx++) {
+            for (int dy = 0; dy < cellPx; dy++) {
+                image.setRGB(px + dx, py + dy, rgb);
+            }
         }
     }
 
