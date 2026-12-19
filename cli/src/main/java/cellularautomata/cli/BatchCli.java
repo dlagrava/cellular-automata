@@ -3,6 +3,7 @@ package cellularautomata.cli;
 import cellularautomata.cli.collectors.DensityCollector;
 import cellularautomata.cli.collectors.EmoticonFramesCollector;
 import cellularautomata.cli.collectors.GeneticRulesCollector;
+import cellularautomata.cli.collectors.HexImageFramesCollector;
 import cellularautomata.cli.collectors.HistogramCollector;
 import cellularautomata.cli.collectors.ImageFramesCollector;
 import cellularautomata.cli.collectors.VolumeFramesCollector;
@@ -34,6 +35,7 @@ public final class BatchCli {
 
     private static final Set<String> KNOWN_CA = Set.of(
             "game-of-life",
+            "hex-life",
             "falling-sand",
             "forest-fire",
             "wind-forest-fire",
@@ -278,6 +280,9 @@ public final class BatchCli {
             Files.createDirectories(dir);
             if ("emoticon-hodge".equals(options.ca)) {
                 collectors.add(new EmoticonFramesCollector(dir, ExampleFactory.EMOTICON_N));
+            } else if ("hex-life".equals(options.ca)) {
+                collectors.add(new HexImageFramesCollector(
+                        dir, ExampleFactory.colorMap(options.ca), options.pixelScale));
             } else {
                 collectors.add(new ImageFramesCollector(
                         dir, ExampleFactory.colorMap(options.ca), options.pixelScale));
