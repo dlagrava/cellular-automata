@@ -21,8 +21,10 @@ Do not add JavaFX (or demo-only types) to `core`, `display`, `examples`, or `cli
 ./gradlew :demo:run          # JavaFX demo
 ./gradlew :demo:runHodgePodge # HodgePodge standalone JavaFX app
 ./gradlew :demo:runEmoticonHodge # Emoticon HodgePodge showpiece
+./gradlew :demo:runHPPReversibility # HPP two-chamber reversibility demo
 ./gradlew :demo3d:run        # LWJGL Life-3D volume viewer
 ./gradlew :cli:run --args='--ca game-of-life --steps 500 --collect density'  # headless batch
+./gradlew :cli:runHPPReversibility --args='--frames out/hpp --steps 200 --every 10'  # HPP reverse frames
 ./gradlew :core:jar          # library jar
 ./gradlew :core:test         # core unit tests
 ./gradlew test               # all modules

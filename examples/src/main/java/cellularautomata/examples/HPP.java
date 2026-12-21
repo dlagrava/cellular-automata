@@ -33,11 +33,17 @@ public class HPP extends IntegerCellularAutomata2D {
 
     public HPP(int sizeX, int sizeY, Setup setup) {
         super(sizeX, sizeY, setup);
-        //setValue(sizeX/3, sizeY/2, NORTH + SOUTH + EAST + WEST);
+        initializeGeometry();
+    }
+
+    /**
+     * Default geometry: dense disk inside a hollow solid square.
+     * Subclasses override for alternate layouts.
+     */
+    protected void initializeGeometry() {
         int center[] = {sizeX / 2, sizeY / 2};
         Tools.initializeDisk(cells, NORTH + SOUTH + EAST + WEST, center, sizeX / 3);
         Tools.initializeEmptySquare(cells, SOLID, 2, 2, sizeX - 3);
-
     }
 
     /**
