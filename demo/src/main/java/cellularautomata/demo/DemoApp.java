@@ -26,7 +26,7 @@ import cellularautomata.examples.LangtonsAnt;
 import cellularautomata.examples.Parity;
 import cellularautomata.examples.TimeTunnel;
 import cellularautomata.examples.West;
-import evolutionaryAutomata.GeneticCellularAutomata;
+import cellularautomata.core.evolution.GeneticCellularAutomata;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.geometry.Insets;

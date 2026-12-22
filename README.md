@@ -32,7 +32,7 @@ cellular-automata/
 | **cli** | Headless batch: run a CA for N steps with pluggable stats collectors |
 | **demo** | JavaFX shell: pick a CA, play / pause / step / reset, optional HPP side panel |
 
-### Genetic CA (`evolutionaryAutomata`)
+### Genetic CA (`cellularautomata.core.evolution`)
 
 Each cell owns a lookup-table genome. Fitness counts resource consumption (`1→0`); every few steps, below-mean cells adopt a crossover offspring with their fittest neighbor (optional bit-flip mutation). Export shows each LUT as an integer so rule diversity is visible.
 

@@ -2,7 +2,6 @@ package cellularautomata.cli.collectors;
 
 import cellularautomata.core.ca2d.ICellularAutomata;
 import cellularautomata.core.ca2d.IStatsCollector;
-import cellularautomata.core.ca2d.IntegerCellularAutomata2D;
 
 import java.io.PrintStream;
 import java.util.ArrayList;
@@ -33,14 +32,13 @@ public final class DensityCollector implements IStatsCollector {
 
     @Override
     public void onStep(int step, ICellularAutomata ca) {
-        IntegerCellularAutomata2D grid = Grids.requireInteger(ca);
-        int sizeX = grid.getSizeX();
-        int sizeY = grid.getSizeY();
+        int sizeX = ca.getSizeX();
+        int sizeY = ca.getSizeY();
         long total = (long) sizeX * sizeY;
         long live = 0;
         for (int x = 0; x < sizeX; x++) {
             for (int y = 0; y < sizeY; y++) {
-                if (grid.getValue(x, y) == liveValue) {
+                if (Grids.getInt(ca, x, y) == liveValue) {
                     live++;
                 }
             }

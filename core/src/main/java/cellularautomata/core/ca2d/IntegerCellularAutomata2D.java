@@ -164,6 +164,11 @@ public abstract class IntegerCellularAutomata2D implements ICellularAutomata {
         return values;
     }
 
+    @Override
+    public int[][] copyIntegerValues() {
+        return copyValues();
+    }
+
     /**
      * Replace logical interior cells from {@code values}.
      * Requires {@code values.length == sizeX} and each row length {@code sizeY}.
@@ -214,6 +219,11 @@ public abstract class IntegerCellularAutomata2D implements ICellularAutomata {
         CaGeometry2D.requireLogicalInBounds(x, y, sizeX, sizeY);
         int width = setup.getBoundaryWidth();
         return cells[CaGeometry2D.toPadded(x, width)][CaGeometry2D.toPadded(y, width)];
+    }
+
+    @Override
+    public int getIntValue(int x, int y) {
+        return getValue(x, y);
     }
 
     /**
