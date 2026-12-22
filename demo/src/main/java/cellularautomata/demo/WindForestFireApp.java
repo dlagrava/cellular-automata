@@ -31,11 +31,11 @@ import java.util.concurrent.atomic.AtomicBoolean;
  */
 public class WindForestFireApp extends Application {
 
-    private static final int DEFAULT_SIZE = 200;
+    private static final int DEFAULT_SIZE = 120;
     private static final int MIN_SIZE = 100;
     private static final int MAX_SIZE = 512;
     private static final int PIXEL_SCALE = 3;
-    private static final double DEFAULT_FPS = 8;
+    private static final double DEFAULT_FPS = 20;
     private static final double DEFAULT_WIND_ANGLE = 0.0;
     private static final double DEFAULT_WIND_SPEED = 0.75;
 
