@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>cellular-automata — gallery</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --panel: #1a222c;
+      --text: #d8dee9;
+      --muted: #8b9aab;
+      --accent: #6eb5ff;
+      --border: #2a3544;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header, footer {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 1rem;
+    }
+    h1 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin: 0 0 0.4rem;
+      letter-spacing: 0.02em;
+    }
+    .lede {
+      color: var(--muted);
+      max-width: 40rem;
+      margin: 0 0 1rem;
+    }
+    .links a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .links a:hover { text-decoration: underline; }
+    .links span { color: var(--muted); margin: 0 0.4rem; }
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.25rem 3rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+    figure {
+      margin: 0;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      image-rendering: pixelated;
+      background: #000;
+    }
+    figcaption {
+      padding: 0.65rem 0.85rem;
+      font-size: 0.9rem;
+    }
+    figcaption strong {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.15rem;
+    }
+    figcaption span {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    code {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.85em;
+      color: var(--accent);
+    }
+    footer {
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      padding-top: 1.25rem;
+      padding-bottom: 2rem;
+    }
+    footer pre {
+      margin: 0.75rem 0 0;
+      padding: 0.75rem 1rem;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow-x: auto;
+      color: var(--text);
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>cellular-automata</h1>
+    <p class="lede">
+      Showcase animations from the Java 21 CA library. Interactive demos are local
+      Gradle tasks; these GIFs are regenerated with
+      <code>./scripts/generate-media.sh</code>.
+    </p>
+    <p class="links">
+      <a href="https://github.com/dlagrava/cellular-automata">GitHub repo</a>
+      <span>·</span>
+      <a href="https://github.com/dlagrava/cellular-automata#run">Run commands</a>
+    </p>
+  </header>
+
+  <main>
+    <figure>
+      <img src="media/falling-sand.gif" alt="Falling Sand" width="240" height="240">
+      <figcaption>
+        <strong>Falling Sand</strong>
+        <span>CLI <code>--ca falling-sand</code></span>
+      </figcaption>
+    </figure>
+    <figure>
+      <img src="media/forest-fire.gif" alt="Forest Fire" width="240" height="240">
+      <figcaption>
+        <strong>Forest Fire</strong>
+        <span>CLI <code>--ca forest-fire</code></span>
+      </figcaption>
+    </figure>
+    <figure>
+      <img src="media/wind-forest-fire.gif" alt="Wind Forest Fire" width="240" height="240">
+      <figcaption>
+        <strong>Wind Forest Fire</strong>
+        <span>CLI <code>--ca wind-forest-fire</code> · <code>:demo:runWindForestFire</code></span>
+      </figcaption>
+    </figure>
+    <figure>
+      <img src="media/time-tunnel.gif" alt="Time Tunnel" width="240" height="240">
+      <figcaption>
+        <strong>Time Tunnel</strong>
+        <span>CLI <code>--ca time-tunnel</code></span>
+      </figcaption>
+    </figure>
+    <figure>
+      <img src="media/cyclic.gif" alt="Cyclic CA" width="240" height="240">
+      <figcaption>
+        <strong>Cyclic</strong>
+        <span>CLI <code>--ca cyclic</code></span>
+      </figcaption>
+    </figure>
+    <figure>
+      <img src="media/brians-brain.gif" alt="Brian's Brain" width="240" height="240">
+      <figcaption>
+        <strong>Brian's Brain</strong>
+        <span>CLI <code>--ca brians-brain</code></span>
+      </figcaption>
+    </figure>
+    <figure>
+      <img src="media/hex-life.gif" alt="Hex Life" width="240" height="240">
+      <figcaption>
+        <strong>Hex Life</strong>
+        <span>CLI <code>--ca hex-life</code></span>
+      </figcaption>
+    </figure>
+    <figure>
+      <img src="media/emoticon-hodge.gif" alt="Emoticon HodgePodge" width="240" height="240">
+      <figcaption>
+        <strong>Emoticon HodgePodge</strong>
+        <span><code>:demo:runEmoticonHodge</code> · CLI <code>--ca emoticon-hodge</code></span>
+      </figcaption>
+    </figure>
+    <figure>
+      <img src="media/life-3d.gif" alt="Life 3D max projection" width="240" height="240">
+      <figcaption>
+        <strong>Life 3D</strong>
+        <span>CLI <code>--ca life-3d</code> (max projection) · <code>:demo3d:run</code></span>
+      </figcaption>
+    </figure>
+    <figure>
+      <img src="media/hpp-reversibility.gif" alt="HPP reversibility" width="240" height="240">
+      <figcaption>
+        <strong>HPP reversibility</strong>
+        <span><code>:cli:runHPPReversibility</code> · <code>:demo:runHPPReversibility</code></span>
+      </figcaption>
+    </figure>
+  </main>
+
+  <footer>
+    <p>Local interactive demos (no GUI screencast in this gallery):</p>
+    <pre>./gradlew :demo:run
+./gradlew :demo:runHodgePodge
+./gradlew :demo:runEmoticonHodge
+./gradlew :demo:runHPPReversibility
+./gradlew :demo:runWindForestFire
+./gradlew :demo3d:run</pre>
+  </footer>
+</body>
+</html>
