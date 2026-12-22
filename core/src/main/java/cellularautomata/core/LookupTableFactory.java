@@ -20,12 +20,13 @@ public class LookupTableFactory {
      * @return
      */
     private static LookupTable createParityRule(int neighborNumber) {
-        int length = (int) Math.pow(2, neighborNumber);
+        int length = 1 << neighborNumber;
         int[] lookupTable = new int[length];
         for (int j = 0; j < length; j++) {
             int sum = 0;
-            for (int k = 0; k < 5; k++)
+            for (int k = 0; k < neighborNumber; k++) {
                 sum += (j >> k) & 1;
+            }
             lookupTable[j] = sum % 2;
         }
         return new LookupTable(lookupTable);
@@ -39,7 +40,7 @@ public class LookupTableFactory {
      * @return
      */
     private static LookupTable createWestRule(int neighborNumber) {
-        int length = (int) Math.pow(2, neighborNumber);
+        int length = 1 << neighborNumber;
         int[] lookupTable = new int[length];
         for (int j = 0; j < length; j++) {
             lookupTable[j] = (j >> 1) & 1;
@@ -54,7 +55,7 @@ public class LookupTableFactory {
      * @return
      */
     public static LookupTable createNullRule(int neighborNumber) {
-        int length = (int) Math.pow(2, neighborNumber);
+        int length = 1 << neighborNumber;
         int[] lookupTable = new int[length];
         for (int j = 0; j < length; j++) {
             lookupTable[j] = 0;

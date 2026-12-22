@@ -28,8 +28,10 @@ public abstract class IntegerCellularAutomata2D implements ICellularAutomata {
 
     // the containers of the cell information
     protected int[][] cells;
-    // will contain the neighbor information
-    protected int[][][] temporaryArrays;
+    // write buffer for synchronous updates
+    private int[][] nextCells;
+    // reusable neighbor-value scratch (length = neighborhood size)
+    private final int[] neighborValues;
 
     // all information about the setup (i.e. Neighborhood and Boundary) are here
     protected Setup setup;
@@ -54,30 +56,26 @@ public abstract class IntegerCellularAutomata2D implements ICellularAutomata {
         xEnd = bounds.xEnd;
         yEnd = bounds.yEnd;
 
-        // allocation of memory for the CA and temporary arrays
         cells = new int[realSizeX][realSizeY];
-        temporaryArrays = new int[realSizeX][realSizeY][setup.getNeighborNumber()];
+        nextCells = new int[realSizeX][realSizeY];
+        neighborValues = new int[setup.getNeighborNumber()];
     }
 
 
     public void copyNeighborValues() {
-
-        // fill the information in the border cells
         setup.computeBorders(cells);
-
-        // then fill the temporary arrays cell corresponding to the neighbors
-        for (int iX = xStart; iX < xEnd; iX++) {
-            for (int iY = yStart; iY < yEnd; iY++) {
-                int[][] neighbors = setup.getNeighborIndices(iX, iY);
-                propagateValues(iX, iY, neighbors);
-            }
-        }
     }
 
     public void collision() {
         for (int iX = xStart; iX < xEnd; iX++) {
             for (int iY = yStart; iY < yEnd; iY++) {
-                cells[iX][iY] = applyRule(iX, iY, temporaryArrays[iX][iY]);
+                fillNeighborValues(iX, iY);
+                nextCells[iX][iY] = applyRule(iX, iY, neighborValues);
+            }
+        }
+        for (int iX = xStart; iX < xEnd; iX++) {
+            for (int iY = yStart; iY < yEnd; iY++) {
+                cells[iX][iY] = nextCells[iX][iY];
             }
         }
     }
@@ -121,9 +119,10 @@ public abstract class IntegerCellularAutomata2D implements ICellularAutomata {
         return sizeY;
     }
 
-    private void propagateValues(int x, int y, int[][] neighbors) {
-        for (int iK = 0; iK < temporaryArrays[x][y].length; iK++) {
-            temporaryArrays[x][y][iK] = cells[neighbors[iK][0]][neighbors[iK][1]];
+    private void fillNeighborValues(int x, int y) {
+        int[][] neighbors = setup.getNeighborIndices(x, y);
+        for (int iK = 0; iK < neighborValues.length; iK++) {
+            neighborValues[iK] = cells[neighbors[iK][0]][neighbors[iK][1]];
         }
     }
 

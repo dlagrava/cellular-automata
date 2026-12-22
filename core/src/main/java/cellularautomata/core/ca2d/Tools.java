@@ -89,17 +89,26 @@ public class Tools {
     }
 
     /**
-     * Initialize a 2D array with random numbers from the array values
-     *
-     * @param table
-     * @param values
+     * Initialize a 2D array with random picks from {@code values}.
      */
     public static void initializeRandom(int[][] table, int[] values) {
-        Random rng = new Random();
+        initializeRandom(table, values, new Random());
+    }
+
+    /**
+     * Seeded variant for reproducible examples / CLI.
+     */
+    public static void initializeRandom(int[][] table, int[] values, long seed) {
+        initializeRandom(table, values, new Random(seed));
+    }
+
+    /**
+     * Initialize a 2D array with random picks from {@code values} using {@code rng}.
+     */
+    public static void initializeRandom(int[][] table, int[] values, Random rng) {
         for (int iX = 0; iX < table.length; ++iX) {
             for (int iY = 0; iY < table[iX].length; ++iY) {
-                int index = (int) (rng.nextDouble() * values.length);
-                table[iX][iY] = values[index];
+                table[iX][iY] = values[rng.nextInt(values.length)];
             }
         }
     }

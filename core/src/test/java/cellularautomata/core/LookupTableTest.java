@@ -20,6 +20,16 @@ class LookupTableTest {
     }
 
     @Test
+    void parityLutUsesFullNeighborCountForMoore() {
+        LookupTable lut = LookupTableFactory.createLookupTable(LookupTableFactory.Type.PARITY, 9);
+        assertEquals(0, lut.getValue(0));
+        assertEquals(1, lut.getValue(0b000000001)); // bit 0 only
+        assertEquals(1, lut.getValue(0b100000000)); // bit 8 (would be ignored if loop stopped at 5)
+        assertEquals(0, lut.getValue(0b100000001)); // bits 0 and 8 → even
+        assertEquals(1, lut.getValue(0b111111111)); // nine ones → odd
+    }
+
+    @Test
     void westLutReturnsEastNeighborBit() {
         LookupTable lut = LookupTableFactory.createLookupTable(LookupTableFactory.Type.WEST, 5);
         // east is bit 1 (j >> 1) & 1

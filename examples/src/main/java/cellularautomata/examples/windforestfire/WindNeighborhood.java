@@ -5,7 +5,7 @@ import cellularautomata.core.ca2d.INeighborhood;
 
 /**
  * Fixed-size wind-biased neighborhood. Radius and neighbor count never change, so
- * {@code Setup} / {@code temporaryArrays} stay valid when wind is retuned live via
+ * {@code Setup} neighbor indices stay valid when wind is retuned live via
  * {@link #setWind(double, double)}.
  *
  * <p>Layout: self + isotropic Moore ring (radius 1) + downwind-biased slots.

@@ -32,8 +32,7 @@ public class LookupTableCellularAutomata extends IntegerCellularAutomata2D {
 
         int LUTIndex = 0;
         for (int iK = 0; iK < values.length; iK++) {
-            int powerOfTwo = (int) Math.pow(2, iK);
-            LUTIndex += powerOfTwo * values[iK];
+            LUTIndex += (1 << iK) * values[iK];
         }
         return lookupTable.getValue(LUTIndex);
     }

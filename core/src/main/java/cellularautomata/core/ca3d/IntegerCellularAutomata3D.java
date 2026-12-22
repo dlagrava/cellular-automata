@@ -1,7 +1,7 @@
 package cellularautomata.core.ca3d;
 
 /**
- * Integer-valued 3D cellular automata. Parallel to {@link IntegerCellularAutomata2D}.
+ * Integer-valued 3D cellular automata. Parallel to {@link cellularautomata.core.ca2d.IntegerCellularAutomata2D}.
  */
 public abstract class IntegerCellularAutomata3D implements ICellularAutomata3D {
 
@@ -21,7 +21,8 @@ public abstract class IntegerCellularAutomata3D implements ICellularAutomata3D {
     protected int zEnd;
 
     protected int[][][] cells;
-    protected int[][][][] temporaryArrays;
+    private int[][][] nextCells;
+    private final int[] neighborValues;
 
     protected Setup3D setup;
 
@@ -41,21 +42,13 @@ public abstract class IntegerCellularAutomata3D implements ICellularAutomata3D {
         zEnd = realSizeZ - zStart;
 
         cells = new int[realSizeX][realSizeY][realSizeZ];
-        temporaryArrays = new int[realSizeX][realSizeY][realSizeZ][setup.getNeighborNumber()];
+        nextCells = new int[realSizeX][realSizeY][realSizeZ];
+        neighborValues = new int[setup.getNeighborNumber()];
     }
 
     @Override
     public void copyNeighborValues() {
         setup.computeBorders(cells);
-
-        for (int iX = xStart; iX < xEnd; iX++) {
-            for (int iY = yStart; iY < yEnd; iY++) {
-                for (int iZ = zStart; iZ < zEnd; iZ++) {
-                    int[][] neighbors = setup.getNeighborIndices(iX, iY, iZ);
-                    propagateValues(iX, iY, iZ, neighbors);
-                }
-            }
-        }
     }
 
     @Override
@@ -63,7 +56,15 @@ public abstract class IntegerCellularAutomata3D implements ICellularAutomata3D {
         for (int iX = xStart; iX < xEnd; iX++) {
             for (int iY = yStart; iY < yEnd; iY++) {
                 for (int iZ = zStart; iZ < zEnd; iZ++) {
-                    cells[iX][iY][iZ] = applyRule(iX, iY, iZ, temporaryArrays[iX][iY][iZ]);
+                    fillNeighborValues(iX, iY, iZ);
+                    nextCells[iX][iY][iZ] = applyRule(iX, iY, iZ, neighborValues);
+                }
+            }
+        }
+        for (int iX = xStart; iX < xEnd; iX++) {
+            for (int iY = yStart; iY < yEnd; iY++) {
+                for (int iZ = zStart; iZ < zEnd; iZ++) {
+                    cells[iX][iY][iZ] = nextCells[iX][iY][iZ];
                 }
             }
         }
@@ -102,10 +103,10 @@ public abstract class IntegerCellularAutomata3D implements ICellularAutomata3D {
         return sizeZ;
     }
 
-    private void propagateValues(int x, int y, int z, int[][] neighbors) {
-        for (int iK = 0; iK < temporaryArrays[x][y][z].length; iK++) {
-            temporaryArrays[x][y][z][iK] =
-                    cells[neighbors[iK][0]][neighbors[iK][1]][neighbors[iK][2]];
+    private void fillNeighborValues(int x, int y, int z) {
+        int[][] neighbors = setup.getNeighborIndices(x, y, z);
+        for (int iK = 0; iK < neighborValues.length; iK++) {
+            neighborValues[iK] = cells[neighbors[iK][0]][neighbors[iK][1]][neighbors[iK][2]];
         }
     }
 
