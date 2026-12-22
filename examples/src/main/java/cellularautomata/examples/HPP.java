@@ -20,6 +20,9 @@ public class HPP extends IntegerCellularAutomata2D {
     public static final int WEST = 8;
     public static final int SOLID = 16;
 
+    /** Post-collision neighbor snapshot for streaming (propagation / reverse). */
+    private final int[][][] neighborSnapshot;
+
     /**
      * Get the value on a given direction
      *
@@ -33,7 +36,21 @@ public class HPP extends IntegerCellularAutomata2D {
 
     public HPP(int sizeX, int sizeY, Setup setup) {
         super(sizeX, sizeY, setup);
+        neighborSnapshot = new int[realSizeX][realSizeY][setup.getNeighborNumber()];
         initializeGeometry();
+    }
+
+    @Override
+    public void copyNeighborValues() {
+        setup.computeBorders(cells);
+        for (int iX = xStart; iX < xEnd; iX++) {
+            for (int iY = yStart; iY < yEnd; iY++) {
+                int[][] neighbors = setup.getNeighborIndices(iX, iY);
+                for (int iK = 0; iK < neighborSnapshot[iX][iY].length; iK++) {
+                    neighborSnapshot[iX][iY][iK] = cells[neighbors[iK][0]][neighbors[iK][1]];
+                }
+            }
+        }
     }
 
     /**
@@ -78,7 +95,7 @@ public class HPP extends IntegerCellularAutomata2D {
         for (int iX = xStart; iX < xEnd; ++iX) {
             for (int iY = yStart; iY < yEnd; ++iY) {
                 if (getDirectionValue(getCell(iX, iY), SOLID) == 0) {
-                    int[] neighborValues = temporaryArrays[iX][iY];
+                    int[] neighborValues = neighborSnapshot[iX][iY];
                     int N = getDirectionValue(neighborValues[4], NORTH);
                     int S = getDirectionValue(neighborValues[2], SOUTH);
                     int E = getDirectionValue(neighborValues[3], EAST);
@@ -89,7 +106,7 @@ public class HPP extends IntegerCellularAutomata2D {
                 // case of a solid place
                 else {
                     // all velocities should be inversed
-                    int[] neighborValues = temporaryArrays[iX][iY];
+                    int[] neighborValues = neighborSnapshot[iX][iY];
                     int N = getDirectionValue(neighborValues[4], NORTH);
                     int S = getDirectionValue(neighborValues[2], SOUTH);
                     int E = getDirectionValue(neighborValues[3], EAST);
@@ -121,7 +138,7 @@ public class HPP extends IntegerCellularAutomata2D {
     public void reverse() {
         for (int iX = xStart; iX < xEnd; ++iX) {
             for (int iY = yStart; iY < yEnd; ++iY) {
-                int[] neighborValues = temporaryArrays[iX][iY];
+                int[] neighborValues = neighborSnapshot[iX][iY];
                 int N = getDirectionValue(neighborValues[0], NORTH);
                 int S = getDirectionValue(neighborValues[0], SOUTH);
                 int E = getDirectionValue(neighborValues[0], EAST);

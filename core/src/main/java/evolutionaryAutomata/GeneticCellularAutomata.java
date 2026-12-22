@@ -122,16 +122,18 @@ public class GeneticCellularAutomata extends IntegerCellularAutomata2D {
     public int applyRule(int x, int y, int[] values) {
         int LUTIndex = 0;
         for (int iK = 0; iK < values.length; iK++) {
-            int powerOfTwo = 1 << iK;
-            LUTIndex += powerOfTwo * values[iK];
+            LUTIndex += (1 << iK) * values[iK];
         }
-        return lookupTables[x][y].getValue(LUTIndex);
+        int newValue = lookupTables[x][y].getValue(LUTIndex);
+        if (values[0] == 1 && newValue == 0) {
+            fitness[x][y] += 1.0;
+        }
+        return newValue;
     }
 
     @Override
     public void postProcessing() {
         ensureReady();
-        computeFitness();
         if (globalTimer % evolutionStep == 0) {
             Double meanFitness = internalStatistics.meanFitness(fitness, xStart, xEnd, yStart, yEnd);
             for (int iX = xStart; iX < xEnd; iX++) {
@@ -176,18 +178,6 @@ public class GeneticCellularAutomata extends IntegerCellularAutomata2D {
         }
         if (crossOverEngine == null) {
             throw new IllegalStateException("Call selectCrossoverType before evolving");
-        }
-    }
-
-    private void computeFitness() {
-        for (int iX = xStart; iX < xEnd; iX++) {
-            for (int iY = yStart; iY < yEnd; iY++) {
-                int oldValue = temporaryArrays[iX][iY][0];
-                int newValue = getCell(iX, iY);
-                if (oldValue == 1 && newValue == 0) {
-                    fitness[iX][iY] += 1.0;
-                }
-            }
         }
     }
 
