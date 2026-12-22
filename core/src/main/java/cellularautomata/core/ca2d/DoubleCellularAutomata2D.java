@@ -145,6 +145,15 @@ public abstract class DoubleCellularAutomata2D implements ICellularAutomata {
      * @param writer a class implementing the IExporter interface
      */
     public void exportValues(IExporter writer) {
+        writer.writeDoubleValues(copyValues());
+    }
+
+    /**
+     * Snapshot of logical interior cells {@code [0, sizeX) × [0, sizeY)}.
+     *
+     * @return a new matrix; does not include boundary padding
+     */
+    public double[][] copyValues() {
         double[][] values = new double[sizeX][sizeY];
         int width = setup.getBoundaryWidth();
         for (int iX = width; iX < realSizeX - width; iX++) {
@@ -152,7 +161,33 @@ public abstract class DoubleCellularAutomata2D implements ICellularAutomata {
                 values[CaGeometry2D.toLogical(iX, width)][CaGeometry2D.toLogical(iY, width)] = cells[iX][iY];
             }
         }
-        writer.writeDoubleValues(values);
+        return values;
+    }
+
+    /**
+     * Replace logical interior cells from {@code values}.
+     * Requires {@code values.length == sizeX} and each row length {@code sizeY}.
+     *
+     * @param values row-major logical grid
+     */
+    public void loadValues(double[][] values) {
+        if (values == null) {
+            throw new IllegalArgumentException("values is null");
+        }
+        if (values.length != sizeX) {
+            throw new IllegalArgumentException(
+                    "expected " + sizeX + " rows, got " + values.length);
+        }
+        for (int x = 0; x < sizeX; x++) {
+            if (values[x] == null || values[x].length != sizeY) {
+                int len = values[x] == null ? -1 : values[x].length;
+                throw new IllegalArgumentException(
+                        "row " + x + ": expected " + sizeY + " cols, got " + len);
+            }
+            for (int y = 0; y < sizeY; y++) {
+                setValue(x, y, values[x][y]);
+            }
+        }
     }
 
     /**

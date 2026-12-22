@@ -2,7 +2,7 @@ package cellularautomata.cli.collectors;
 
 import cellularautomata.core.ca2d.ICellularAutomata;
 import cellularautomata.core.ca2d.IStatsCollector;
-import evolutionaryAutomata.GeneticCellularAutomata;
+import cellularautomata.core.evolution.GeneticCellularAutomata;
 
 import java.io.PrintStream;
 import java.util.ArrayList;

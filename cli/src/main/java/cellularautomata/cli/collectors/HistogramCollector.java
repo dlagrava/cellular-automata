@@ -2,7 +2,6 @@ package cellularautomata.cli.collectors;
 
 import cellularautomata.core.ca2d.ICellularAutomata;
 import cellularautomata.core.ca2d.IStatsCollector;
-import cellularautomata.core.ca2d.IntegerCellularAutomata2D;
 
 import java.io.PrintStream;
 import java.util.ArrayList;
@@ -27,13 +26,12 @@ public final class HistogramCollector implements IStatsCollector {
 
     @Override
     public void onStep(int step, ICellularAutomata ca) {
-        IntegerCellularAutomata2D grid = Grids.requireInteger(ca);
         Map<Integer, Long> counts = new TreeMap<>();
-        int sizeX = grid.getSizeX();
-        int sizeY = grid.getSizeY();
+        int sizeX = ca.getSizeX();
+        int sizeY = ca.getSizeY();
         for (int x = 0; x < sizeX; x++) {
             for (int y = 0; y < sizeY; y++) {
-                counts.merge(grid.getValue(x, y), 1L, Long::sum);
+                counts.merge(Grids.getInt(ca, x, y), 1L, Long::sum);
             }
         }
         for (Map.Entry<Integer, Long> entry : counts.entrySet()) {

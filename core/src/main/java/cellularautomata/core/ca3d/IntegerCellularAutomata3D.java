@@ -32,14 +32,16 @@ public abstract class IntegerCellularAutomata3D implements ICellularAutomata3D {
         sizeZ = sizeZ_;
         setup = setup_;
 
-        realSizeX = setup_.getX();
-        realSizeY = setup_.getY();
-        realSizeZ = setup_.getZ();
-
-        xStart = yStart = zStart = setup_.getBoundaryWidth();
-        xEnd = realSizeX - xStart;
-        yEnd = realSizeY - yStart;
-        zEnd = realSizeZ - zStart;
+        CaGeometry3D.Bounds bounds = CaGeometry3D.initBoundsFromSetup(setup_);
+        realSizeX = bounds.realSizeX;
+        realSizeY = bounds.realSizeY;
+        realSizeZ = bounds.realSizeZ;
+        xStart = bounds.xStart;
+        yStart = bounds.yStart;
+        zStart = bounds.zStart;
+        xEnd = bounds.xEnd;
+        yEnd = bounds.yEnd;
+        zEnd = bounds.zEnd;
 
         cells = new int[realSizeX][realSizeY][realSizeZ];
         nextCells = new int[realSizeX][realSizeY][realSizeZ];
@@ -130,11 +132,18 @@ public abstract class IntegerCellularAutomata3D implements ICellularAutomata3D {
         for (int iX = width; iX < realSizeX - width; iX++) {
             for (int iY = width; iY < realSizeY - width; iY++) {
                 for (int iZ = width; iZ < realSizeZ - width; iZ++) {
-                    values[iX - width][iY - width][iZ - width] = cells[iX][iY][iZ];
+                    values[CaGeometry3D.toLogical(iX, width)]
+                            [CaGeometry3D.toLogical(iY, width)]
+                            [CaGeometry3D.toLogical(iZ, width)] = cells[iX][iY][iZ];
                 }
             }
         }
         return values;
+    }
+
+    @Override
+    public int[][][] copyIntegerValues() {
+        return copyValues();
     }
 
     /**
@@ -172,18 +181,27 @@ public abstract class IntegerCellularAutomata3D implements ICellularAutomata3D {
      * Set a cell in logical user coordinates {@code [0, sizeX) × [0, sizeY) × [0, sizeZ)}.
      */
     public void setValue(int x, int y, int z, int value) {
-        requireLogicalInBounds(x, y, z);
+        CaGeometry3D.requireLogicalInBounds(x, y, z, sizeX, sizeY, sizeZ);
         int width = setup.getBoundaryWidth();
-        cells[x + width][y + width][z + width] = value;
+        cells[CaGeometry3D.toPadded(x, width)]
+                [CaGeometry3D.toPadded(y, width)]
+                [CaGeometry3D.toPadded(z, width)] = value;
     }
 
     /**
      * Get a cell in logical user coordinates {@code [0, sizeX) × [0, sizeY) × [0, sizeZ)}.
      */
     public int getValue(int x, int y, int z) {
-        requireLogicalInBounds(x, y, z);
+        CaGeometry3D.requireLogicalInBounds(x, y, z, sizeX, sizeY, sizeZ);
         int width = setup.getBoundaryWidth();
-        return cells[x + width][y + width][z + width];
+        return cells[CaGeometry3D.toPadded(x, width)]
+                [CaGeometry3D.toPadded(y, width)]
+                [CaGeometry3D.toPadded(z, width)];
+    }
+
+    @Override
+    public int getIntValue(int x, int y, int z) {
+        return getValue(x, y, z);
     }
 
     protected void setCell(int x, int y, int z, int value) {
@@ -192,13 +210,5 @@ public abstract class IntegerCellularAutomata3D implements ICellularAutomata3D {
 
     protected int getCell(int x, int y, int z) {
         return cells[x][y][z];
-    }
-
-    private void requireLogicalInBounds(int x, int y, int z) {
-        if (x < 0 || x >= sizeX || y < 0 || y >= sizeY || z < 0 || z >= sizeZ) {
-            throw new IndexOutOfBoundsException(
-                    "logical (" + x + "," + y + "," + z + ") outside [0," + sizeX
-                            + ")×[0," + sizeY + ")×[0," + sizeZ + ")");
-        }
     }
 }

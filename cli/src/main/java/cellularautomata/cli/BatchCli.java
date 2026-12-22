@@ -12,7 +12,7 @@ import cellularautomata.core.ca3d.ICellularAutomata3D;
 import cellularautomata.core.ca2d.IStatsCollector;
 import cellularautomata.examples.windforestfire.WindForestFire;
 import cellularautomata.examples.windforestfire.WindNeighborhood;
-import evolutionaryAutomata.GeneticCellularAutomata;
+import cellularautomata.core.evolution.GeneticCellularAutomata;
 
 import java.io.IOException;
 import java.io.OutputStream;

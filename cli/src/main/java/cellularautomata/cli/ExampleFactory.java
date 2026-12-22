@@ -33,7 +33,7 @@ import cellularautomata.examples.TimeTunnel;
 import cellularautomata.examples.West;
 import cellularautomata.examples.windforestfire.WindForestFire;
 import cellularautomata.examples.windforestfire.WindNeighborhood;
-import evolutionaryAutomata.GeneticCellularAutomata;
+import cellularautomata.core.evolution.GeneticCellularAutomata;
 
 import java.util.Random;
 
