@@ -31,11 +31,11 @@ import java.util.concurrent.atomic.AtomicBoolean;
  */
 public class HodgePodgeApp extends Application {
 
-    private static final int DEFAULT_SIZE = 200;
+    private static final int DEFAULT_SIZE = 120;
     private static final int MIN_SIZE = 100;
     private static final int MAX_SIZE = 512;
     private static final int PIXEL_SCALE = 3;
-    private static final double DEFAULT_FPS = 8;
+    private static final double DEFAULT_FPS = 4;
 
     private final AtomicBoolean playing = new AtomicBoolean(false);
     private final Object caLock = new Object();

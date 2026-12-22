@@ -27,16 +27,21 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
- * HPP two-chamber reversibility demo: diffuse through a tunnel, reverse
- * velocities to recover the initial state, or perturb one cell to break it.
+ * HPP two-chamber reversibility demo: diffuse through a tunnel, auto-reverse
+ * after a configurable half-length (or Reverse manually), recover the initial
+ * state, or perturb one cell to break it.
  */
 public class HPPReversibilityApp extends Application {
 
-    private static final int DEFAULT_SIZE = 200;
+    private static final int DEFAULT_SIZE = 120;
     private static final int MIN_SIZE = 100;
     private static final int MAX_SIZE = 512;
     private static final int PIXEL_SCALE = 3;
-    private static final double DEFAULT_FPS = 20;
+    private static final double DEFAULT_FPS = 30;
+    /** Forward half-length before auto-reverse (total evolution ≈ 2× this). */
+    private static final int DEFAULT_HALF_STEPS = 200;
+    private static final int MIN_HALF_STEPS = 20;
+    private static final int MAX_HALF_STEPS = 2000;
 
     private final AtomicBoolean playing = new AtomicBoolean(false);
     private final AtomicBoolean pendingReverse = new AtomicBoolean(false);
@@ -46,10 +51,12 @@ public class HPPReversibilityApp extends Application {
     private CanvasExporter exporter;
     private ImageView imageView;
     private Spinner<Integer> sizeSpinner;
+    private Spinner<Integer> halfStepsSpinner;
     private Slider speedSlider;
     private Label iterationOverlay;
     private Stage stage;
     private volatile double framesPerSecond = DEFAULT_FPS;
+    private volatile int halfSteps = DEFAULT_HALF_STEPS;
     private ScheduledExecutorService loop;
     /** Collision–propagation steps since reset. */
     private int stepCount;
@@ -74,6 +81,15 @@ public class HPPReversibilityApp extends Application {
         sizeSpinner = new Spinner<>(MIN_SIZE, MAX_SIZE, DEFAULT_SIZE, 10);
         sizeSpinner.setEditable(true);
         sizeSpinner.setPrefWidth(80);
+
+        halfStepsSpinner = new Spinner<>(MIN_HALF_STEPS, MAX_HALF_STEPS, DEFAULT_HALF_STEPS, 20);
+        halfStepsSpinner.setEditable(true);
+        halfStepsSpinner.setPrefWidth(80);
+        halfStepsSpinner.valueProperty().addListener((obs, oldVal, newVal) -> {
+            if (newVal != null) {
+                halfSteps = newVal;
+            }
+        });
 
         speedSlider = new Slider(1, 60, DEFAULT_FPS);
         speedSlider.setShowTickLabels(true);
@@ -119,6 +135,7 @@ public class HPPReversibilityApp extends Application {
         HBox controls = new HBox(8,
                 play, pause, step, reset, reverse, perturb,
                 new Label("Size"), sizeSpinner,
+                new Label("Half steps"), halfStepsSpinner,
                 new Label("FPS"), speedSlider);
         controls.setAlignment(Pos.CENTER_LEFT);
         controls.setPadding(new Insets(8));
@@ -189,6 +206,10 @@ public class HPPReversibilityApp extends Application {
             } else {
                 ca.collisionAndPropagation();
                 stepCount++;
+                // Auto-reverse once after the forward half so more diffusion is visible.
+                if (pivotSteps < 0 && stepCount >= halfSteps) {
+                    applyReverse();
+                }
             }
             Platform.runLater(this::refreshView);
         }

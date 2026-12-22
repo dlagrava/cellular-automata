@@ -21,7 +21,7 @@ import java.nio.file.Path;
 public final class HPPReversibilityCli {
 
     private static final int DEFAULT_SIZE = 200;
-    private static final int DEFAULT_STEPS = 100;
+    private static final int DEFAULT_STEPS = 200;
     private static final int DEFAULT_EVERY = 10;
     private static final int DEFAULT_PIXEL_SCALE = 3;
 

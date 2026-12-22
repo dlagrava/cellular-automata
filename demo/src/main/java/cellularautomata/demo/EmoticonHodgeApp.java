@@ -25,7 +25,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
- * Emoticon HodgePodge showpiece: small slow grid, cells as emoji face ladder.
+ * Emoticon HodgePodge showpiece: small grid, low FPS, cells as emoji face ladder.
  */
 public class EmoticonHodgeApp extends Application {
 
@@ -36,7 +36,7 @@ public class EmoticonHodgeApp extends Application {
     private static final int N = EmoticonExporter.FACES.length - 1;
     private static final int DEFAULT_G = 1;
     private static final int CELL_PX = 32;
-    private static final double DEFAULT_FPS = 2;
+    private static final double DEFAULT_FPS = 1;
 
     private final AtomicBoolean playing = new AtomicBoolean(false);
     private final Object caLock = new Object();
@@ -78,7 +78,7 @@ public class EmoticonHodgeApp extends Application {
         gSpinner.setEditable(true);
         gSpinner.setPrefWidth(60);
 
-        speedSlider = new Slider(0.5, 10, DEFAULT_FPS);
+        speedSlider = new Slider(0.25, 5, DEFAULT_FPS);
         speedSlider.setShowTickLabels(true);
         speedSlider.setShowTickMarks(true);
         speedSlider.setMajorTickUnit(2);

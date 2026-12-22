@@ -58,7 +58,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  */
 public class DemoApp extends Application {
 
-    private static final int DEFAULT_SIZE = 200;
+    private static final int DEFAULT_SIZE = 120;
     private static final int MIN_SIZE = 100;
     private static final int MAX_SIZE = 512;
     private static final int PIXEL_SCALE = 3;
@@ -128,7 +128,7 @@ public class DemoApp extends Application {
     private VBox hppPanel;
     private TextField hppIterationsField;
     private Stage stage;
-    private volatile double framesPerSecond = 20;
+    private volatile double framesPerSecond = 30;
     private ScheduledExecutorService loop;
 
     @Override
@@ -153,7 +153,7 @@ public class DemoApp extends Application {
         sizeSpinner.setEditable(true);
         sizeSpinner.setPrefWidth(80);
 
-        speedSlider = new Slider(1, 60, 20);
+        speedSlider = new Slider(1, 60, 30);
         speedSlider.setShowTickLabels(true);
         speedSlider.setShowTickMarks(true);
         speedSlider.setMajorTickUnit(20);

@@ -130,7 +130,7 @@ run_hpp() {
   local work="${TMP}/${name}"
   mkdir -p "$work"
   echo "==> ${name}"
-  ./gradlew -q :cli:runHPPReversibility --args="--frames ${work} --size ${SIZE} --steps 80 --every 4 --pixel-scale ${PIXEL_SCALE}"
+  ./gradlew -q :cli:runHPPReversibility --args="--frames ${work} --size ${SIZE} --steps 200 --every 5 --pixel-scale ${PIXEL_SCALE}"
   assemble_gif 'frame*.gif' "${MEDIA_DIR}/${name}.gif" "$work"
 }
 
