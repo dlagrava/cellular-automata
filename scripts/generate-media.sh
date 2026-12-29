@@ -130,7 +130,7 @@ run_hpp() {
   local work="${TMP}/${name}"
   mkdir -p "$work"
   echo "==> ${name}"
-  ./gradlew -q :cli:runHPPReversibility --args="--frames ${work} --size ${SIZE} --steps 200 --every 5 --pixel-scale ${PIXEL_SCALE}"
+  ./gradlew -q :cli:runHPPReversibility --args="--frames ${work} --size ${SIZE} --steps 400 --every 10 --pixel-scale ${PIXEL_SCALE}"
   assemble_gif 'frame*.gif' "${MEDIA_DIR}/${name}.gif" "$work"
 }
 
@@ -152,7 +152,7 @@ run_batch hex-life \
   --ca hex-life --size "$SIZE" --steps "$STEPS" --pixel-scale "$PIXEL_SCALE"
 # Emoji tiles are large; smaller grid + stride/scale keeps Pages-friendly size.
 STRIDE=2 SCALE=0.5 run_batch emoticon-hodge \
-  --ca emoticon-hodge --size 24 --steps 40
+  --ca emoticon-hodge --size 40 --steps 40
 run_life3d
 run_hpp
 
